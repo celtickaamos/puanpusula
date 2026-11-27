@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YKS Puan Hesaplama 2026 – TYT, AYT, YDT ve OBP | PuanPusula</title>
+<meta name="description" content="TYT, AYT (SAY, EA, SÖZ) ve YDT netlerini gir, ham puanını ve diploma notunla yerleştirme puanını anında hesapla. Ücretsiz, üyeliksiz, 2026 tahmini katsayılar.">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"YKS'de net nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Her testte net, doğru sayısından yanlış sayısının dörtte biri çıkarılarak bulunur. 4 yanlış 1 doğruyu götürür."}},
+{"@type":"Question","name":"OBP puana nasıl eklenir?","acceptedAnswer":{"@type":"Answer","text":"Diploma notu 5 ile çarpılarak OBP bulunur. OBP'nin 0,12 katı yerleştirme puanına eklenir. Önceki yıl bir programa yerleşenlerde bu katkı yarıya düşer."}},
+{"@type":"Question","name":"AYT puanı için TYT barajı var mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. SAY, EA, SÖZ ve DİL puanlarının hesaplanabilmesi için TYT puanının en az 150 olması gerekir."}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="yks-puan-hesaplama.html" aria-current="page">YKS</a>
+    <a href="kpss-puan-hesaplama.html">KPSS</a>
+    <a href="deneme-takip.html">Denemelerim</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>YKS Puan Hesaplama 2026</h1>
+  <p class="lead">Doğru ve yanlış sayılarını gir; TYT, SAY, EA, SÖZ ve DİL puanların anında hesaplansın. Üyelik yok, veriler cihazından çıkmaz.</p>
+
+  <section class="card">
+    <h2>TYT</h2>
+    <div id="tyt"></div>
+  </section>
+
+  <section class="card">
+    <h2>AYT</h2>
+    <div class="tabs" role="tablist" id="aytTabs">
+      <button role="tab" aria-selected="true" data-tur="say">Sayısal</button>
+      <button role="tab" aria-selected="false" data-tur="ea">Eşit Ağırlık</button>
+      <button role="tab" aria-selected="false" data-tur="soz">Sözel</button>
+      <button role="tab" aria-selected="false" data-tur="dil">Dil</button>
+    </div>
+    <div id="ayt"></div>
+  </section>
+
+  <section class="card">
+    <h2>Diploma notu (OBP)</h2>
+    <div class="row">
+      <div class="field">
+        <label for="diploma">Diploma notu (50–100)</label>
+        <input id="diploma" type="number" inputmode="decimal" min="50" max="100" step="0.01" placeholder="örn. 85">
+      </div>
+      <div class="field">
+        <label for="kirik">Geçen yıl bir programa yerleştim</label>
+        <select id="kirik"><option value="0">Hayır</option><option value="1">Evet (OBP yarıya iner)</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>Sonuç</h2>
+    <div class="sonuc" id="sonuc"></div>
+    <p class="uyari" id="baraj" hidden>AYT puan türlerinin hesaplanması için TYT puanının en az 150 olması gerekir.</p>
+    <div class="paylas">
+      <button class="btn" id="kaydet">Denemelerime kaydet</button>
+      <button class="btn ghost" id="wp">WhatsApp'ta paylaş</button>
+      <button class="btn ghost" id="sifirla">Temizle</button>
+    </div>
+    <p class="uyari" id="mesaj" role="status"></p>
+    <p class="uyari">Puanlar <span id="yil"></span> katsayılarıyla yapılan <strong>tahmindir</strong>. ÖSYM puanları sınavı girenlerin ortalamasına göre her yıl yeniden hesaplar; gerçek puanın birkaç puan farklı olabilir.</p>
+  </section>
+
+  <div class="reklam" aria-hidden="true"></div>
+
+  <section class="faq">
+    <h2>Sık sorulan sorular</h2>
+    <details><summary>YKS'de net nasıl hesaplanır?</summary><p>Her testte net = doğru − yanlış ÷ 4. Yani 4 yanlış 1 doğruyu götürür. Boş bıraktığın sorular neti etkilemez.</p></details>
+    <details><summary>TYT puanı nasıl hesaplanır?</summary><p>100 taban puanın üzerine her testin neti, o testin katsayısıyla çarpılıp eklenir. Bu sayfada Türkçe ve Temel Matematik için 3,3; Sosyal ve Fen için 3,4 kullanılır.</p></details>
+    <details><summary>SAY, EA ve SÖZ puanına TYT ne kadar etki eder?</summary><p>AYT puan türlerinde TYT'nin ağırlığı %40, AYT'nin ağırlığı %60'tır. Bu nedenle TYT netlerin AYT puanını da yükseltir.</p></details>
+    <details><summary>OBP nasıl eklenir?</summary><p>Diploma notu × 5 = OBP. Yerleştirme puanına OBP × 0,12 eklenir (en fazla 60 puan). Önceki yıl bir programa yerleştiysen bu katkı 0,06'ya düşer.</p></details>
+    <details><summary>Hesaplama ne kadar doğru?</summary><p>Katsayılar önceki yılların verileriyle tahmin edilir. Sonuçlar genelde gerçek puana yakındır ama ÖSYM'nin açıkladığı puanla birebir aynı olmayabilir.</p></details>
+  </section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="gizlilik.html">Gizlilik</a> · Sonuçlar tahminidir, resmi değildir.
+</div></footer>
+
+<script src="assets/katsayilar.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var K = KATSAYI.yks;
+  var tur = "say";
+  var TUR_AD = { say: "SAY", ea: "EA", soz: "SÖZ", dil: "DİL" };
+  document.getElementById("yil").textContent = KATSAYI.yil;
+
+  var tytKap = document.getElementById("tyt");
+  var aytKap = document.getElementById("ayt");
+  PP.dersTablosu(tytKap, K.tyt, hesapla);
+
+  function aytDersleri(t) {
+    return t === "dil" ? [K.ydt] : K.ayt.filter(function (d) { return d.tur.indexOf(t) > -1; });
+  }
+  function aytCiz() {
+    PP.dersTablosu(aytKap, aytDersleri(tur), hesapla);
+    hesapla();
+  }
+
+  document.getElementById("aytTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tur]");
+    if (!b) return;
+    tur = b.dataset.tur;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    aytCiz();
+  });
+  document.getElementById("diploma").addEventListener("input", hesapla);
+  document.getElementById("kirik").addEventListener("change", hesapla);
+
+  var son = null;
+
+  function hesapla() {
+    var tn = PP.netleriOku(tytKap);
+    var an = PP.netleriOku(aytKap);
+    var tytToplamNet = 0, tytKatki = 0;
+    K.tyt.forEach(function (d) { tytToplamNet += tn[d.id].net; tytKatki += tn[d.id].net * d.k; });
+    var tytHam = K.taban + tytKatki;
+
+    var aytToplamNet = 0, aytKatki = 0;
+    aytDersleri(tur).forEach(function (d) { aytToplamNet += an[d.id].net; aytKatki += an[d.id].net * d.k; });
+    var turHam = K.taban + tytKatki * K.tytAytAgirlik + aytKatki;
+
+    var dip = parseFloat(document.getElementById("diploma").value);
+    var obpKatki = 0;
+    if (!isNaN(dip) && dip >= 50 && dip <= 100) {
+      obpKatki = dip * 5 * K.obpCarpan * (document.getElementById("kirik").value === "1" ? 0.5 : 1);
+    }
+
+    var barajGecti = tytHam >= K.tytBaraj;
+    var turGecerli = barajGecti && aytToplamNet > 0;
+
+    var h = "";
+    h += kutu("TYT net", PP.fmt(tytToplamNet), "");
+    h += kutu("TYT ham puan", PP.fmt(tytHam, 3), "");
+    h += kutu("TYT yerleştirme", PP.fmt(tytHam + obpKatki, 3), obpKatki ? "OBP katkısı +" + PP.fmt(obpKatki) : "Diploma notu girilmedi");
+    h += kutu("AYT net (" + TUR_AD[tur] + ")", PP.fmt(aytToplamNet), "");
+    if (turGecerli) {
+      h += kutu(TUR_AD[tur] + " ham puan", PP.fmt(turHam, 3), "");
+      h += kutu(TUR_AD[tur] + " yerleştirme", PP.fmt(turHam + obpKatki, 3), obpKatki ? "OBP dahil" : "");
+    } else {
+      h += kutu(TUR_AD[tur] + " puanı", barajGecti ? "AYT netini gir" : "Hesaplanmaz", "", true);
+    }
+    document.getElementById("sonuc").innerHTML = h;
+    document.getElementById("baraj").hidden = barajGecti || tytToplamNet === 0;
+
+    son = {
+      sinav: "YKS",
+      tytNet: PP.yuvarla(tytToplamNet),
+      tytPuan: PP.yuvarla(tytHam, 3),
+      tur: TUR_AD[tur],
+      aytNet: PP.yuvarla(aytToplamNet),
+      turPuan: turGecerli ? PP.yuvarla(turHam, 3) : null
+    };
+  }
+
+  function kutu(et, deger, alt, pasif) {
+    return '<div class="kutu' + (pasif ? " pasif" : "") + '"><div class="etiket">' + et +
+      '</div><div class="deger">' + deger + '</div><div class="alt">' + (alt || "") + "</div></div>";
+  }
+
+  var mesaj = document.getElementById("mesaj");
+  document.getElementById("kaydet").addEventListener("click", function () {
+    if (!son || son.tytNet === 0) { PP.bildir(mesaj, "Kaydetmek için önce netlerini gir."); return; }
+    var ad = prompt("Bu denemeye bir ad ver (örn. 3D Türkiye Geneli 4):", "Deneme");
+    if (ad === null) return;
+    var k = Object.assign({ ad: ad.trim() || "Deneme" }, son);
+    PP.bildir(mesaj, PP.denemeEkle(k) ? "Kaydedildi. Denemelerim sayfasında gelişimini görebilirsin." : "Bu tarayıcı kayda izin vermiyor (gizli sekme olabilir).");
+  });
+  document.getElementById("wp").addEventListener("click", function () {
+    if (!son) return;
+    var t = "YKS deneme sonucum: TYT " + PP.fmt(son.tytNet) + " net, " + PP.fmt(son.tytPuan, 1) + " puan";
+    if (son.turPuan) t += " · " + son.tur + " " + PP.fmt(son.turPuan, 1) + " puan";
+    PP.whatsapp(t + ". Sen de hesapla:");
+  });
+  document.getElementById("sifirla").addEventListener("click", function () {
+    PP.temizle(tytKap); PP.temizle(aytKap);
+    document.getElementById("diploma").value = "";
+    hesapla();
+  });
+
+  aytCiz();
+})();
+</script>
+</body>
+</html>

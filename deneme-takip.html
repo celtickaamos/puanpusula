@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deneme Takip – YKS ve KPSS Net Gelişim Grafiği | PuanPusula</title>
+<meta name="description" content="Çözdüğün YKS ve KPSS denemelerini kaydet, net ve puan gelişimini grafikte gör. Ücretsiz, üyeliksiz deneme takip çizelgesi.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="yks-puan-hesaplama.html">YKS</a>
+    <a href="kpss-puan-hesaplama.html">KPSS</a>
+    <a href="deneme-takip.html" aria-current="page">Denemelerim</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Deneme Takip</h1>
+  <p class="lead">Hesaplama sayfalarında “Denemelerime kaydet” dediğin sonuçlar burada birikir. Kayıtlar yalnızca bu cihazdaki tarayıcında tutulur.</p>
+
+  <div class="tabs" role="tablist" id="sekme">
+    <button role="tab" aria-selected="true" data-s="YKS">YKS</button>
+    <button role="tab" aria-selected="false" data-s="KPSS">KPSS</button>
+  </div>
+
+  <section class="card">
+    <h2 id="grafikBaslik">Gelişim</h2>
+    <div id="grafik"></div>
+  </section>
+
+  <section class="card">
+    <h2>Kayıtlı denemeler</h2>
+    <div class="tablo-kaydir" id="liste"></div>
+  </section>
+
+  <div class="reklam" aria-hidden="true"></div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="gizlilik.html">Gizlilik</a> · Sonuçlar tahminidir, resmi değildir.
+</div></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var secili = "YKS";
+  var css = getComputedStyle(document.documentElement);
+
+  document.getElementById("sekme").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-s]");
+    if (!b) return;
+    secili = b.dataset.s;
+    this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    ciz();
+  });
+
+  function kac(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+
+  function ciz() {
+    var kayitlar = PP.denemeler().filter(function (k) { return k.sinav === secili; });
+    var listeEl = document.getElementById("liste");
+    var grafikEl = document.getElementById("grafik");
+
+    if (!kayitlar.length) {
+      var hedef = secili === "YKS" ? "yks-puan-hesaplama.html" : "kpss-puan-hesaplama.html";
+      listeEl.innerHTML = '<p>Henüz ' + secili + ' denemesi kaydetmedin. <a href="' + hedef + '">Netlerini hesapla ve kaydet →</a></p>';
+      grafikEl.innerHTML = '<p class="lead">En az iki deneme kaydedince gelişim grafiğin burada çıkar.</p>';
+      return;
+    }
+
+    var h = '<table class="liste"><thead><tr><th>Tarih</th><th>Deneme</th>';
+    h += secili === "YKS"
+      ? '<th class="sayi">TYT net</th><th class="sayi">TYT puan</th><th class="sayi">AYT</th>'
+      : '<th class="sayi">GY net</th><th class="sayi">GK net</th><th class="sayi">P3</th>';
+    h += "<th></th></tr></thead><tbody>";
+    kayitlar.slice().reverse().forEach(function (k) {
+      h += "<tr><td>" + kac(k.tarih.split("-").reverse().join(".")) + "</td><td>" + kac(k.ad) + "</td>";
+      if (secili === "YKS") {
+        h += '<td class="sayi">' + PP.fmt(k.tytNet) + '</td><td class="sayi">' + PP.fmt(k.tytPuan, 1) + '</td><td class="sayi">' +
+          (k.turPuan ? kac(k.tur) + " " + PP.fmt(k.turPuan, 1) : "–") + "</td>";
+      } else {
+        h += '<td class="sayi">' + PP.fmt(k.gyNet) + '</td><td class="sayi">' + PP.fmt(k.gkNet) + '</td><td class="sayi">' + PP.fmt(k.p3, 1) + "</td>";
+      }
+      h += '<td><button data-sil="' + kac(k.id) + '" aria-label="Sil">Sil</button></td></tr>';
+    });
+    listeEl.innerHTML = h + "</tbody></table>";
+
+    var degerler = kayitlar.map(function (k) { return secili === "YKS" ? k.tytNet : k.toplamNet; });
+    document.getElementById("grafikBaslik").textContent = secili === "YKS" ? "TYT net gelişimi" : "Toplam net gelişimi";
+    grafikEl.innerHTML = degerler.length < 2
+      ? '<p class="lead">Bir deneme daha kaydedince gelişim grafiğin çıkar.</p>'
+      : grafik(degerler, secili === "YKS" ? 120 : 120);
+  }
+
+  function grafik(d, enCok) {
+    var W = 600, H = 300, p = { l: 52, r: 16, t: 16, b: 34 };
+    var en = Math.max.apply(null, d), az = Math.min.apply(null, d);
+    var ust = Math.min(enCok, Math.ceil((en + 5) / 10) * 10);
+    var alt = Math.max(0, Math.floor((az - 5) / 10) * 10);
+    if (ust === alt) ust = alt + 10;
+    function x(i) { return p.l + i * (W - p.l - p.r) / (d.length - 1); }
+    function y(v) { return p.t + (ust - v) * (H - p.t - p.b) / (ust - alt); }
+    var cizgi = css.getPropertyValue("--line").trim(), marka = css.getPropertyValue("--brand").trim(), soluk = css.getPropertyValue("--muted").trim();
+    var s = '<svg class="grafik" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Net gelişim grafiği">';
+    for (var g = 0; g <= 4; g++) {
+      var v = alt + (ust - alt) * g / 4, yy = y(v);
+      s += '<line x1="' + p.l + '" x2="' + (W - p.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + cizgi + '"/>';
+      s += '<text x="' + (p.l - 6) + '" y="' + (yy + 4) + '" font-size="20" text-anchor="end" fill="' + soluk + '">' + Math.round(v) + "</text>";
+    }
+    var yol = d.map(function (v, i) { return (i ? "L" : "M") + x(i) + " " + y(v); }).join(" ");
+    s += '<path d="' + yol + '" fill="none" stroke="' + marka + '" stroke-width="4" stroke-linejoin="round"/>';
+    d.forEach(function (v, i) {
+      s += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="6" fill="' + marka + '"><title>' + (i + 1) + ". deneme: " + PP.fmt(v) + " net</title></circle>";
+      s += '<text x="' + x(i) + '" y="' + (H - 6) + '" font-size="20" text-anchor="middle" fill="' + soluk + '">' + (i + 1) + "</text>";
+    });
+    return s + "</svg>";
+  }
+
+  document.getElementById("liste").addEventListener("click", function (e) {
+    var id = e.target.dataset && e.target.dataset.sil;
+    if (!id || !confirm("Bu deneme silinsin mi?")) return;
+    PP.denemeleriYaz(PP.denemeler().filter(function (k) { return k.id !== id; }));
+    ciz();
+  });
+
+  ciz();
+})();
+</script>
+</body>
+</html>
