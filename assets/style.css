@@ -130,6 +130,11 @@ svg.grafik { width: 100%; height: auto; max-height: 300px; display: block; }
 .rozet.ok { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
 .rozet.uyar { background: color-mix(in srgb, #d98a00 18%, transparent); color: #b06f00; }
 @media (prefers-color-scheme: dark) { .rozet.uyar { color: #ffb84d; } }
+.soz { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 4px 0 8px; }
+.soz div { border-left: 3px solid var(--brand); padding: 4px 12px; }
+.soz strong { display: block; }
+.soz span { color: var(--muted); font-size: 14px; }
+.tabs button small { font-size: 12px; opacity: .8; }
 input.kucuk { width: 120px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
 
 footer.site { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 14px; }

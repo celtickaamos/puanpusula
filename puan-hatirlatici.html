@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kart Puanı Silinme Hatırlatıcı: Puanların Silinmeden Takvimine Ekle | PuanPusula</title>
+<meta name="description" content="Bonus, MaxiPuan, Worldpuan ve diğer kart puanlarının silinme tarihini telefonunun takvimine tek tıkla ekle. Üyelik yok, ücretsiz.">
+<link rel="canonical" href="https://puanpusula.com.tr/puan-hatirlatici.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hatırlatma nasıl çalışıyor?","acceptedAnswer":{"@type":"Answer","text":"Seçtiğin gün için takvimine bir etkinlik eklenir. Telefonun o gün sana bildirim gönderir. Bilgilerin PuanPusula'ya gönderilmez."}},{"@type":"Question","name":"MaxiPuanlarımın silinme tarihini nereden bilirim?","acceptedAnswer":{"@type":"Answer","text":"Kampanya dışı harcamalardan kazanılan MaxiPuanlar, kazanıldıkları yılı izleyen iki yılın sonunda (31 Aralık) silinir. Kampanya MaxiPuanlarının tarihi kampanya metninde yazar."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Puan hesapla</a>
+    <a href="kampanya-hesaplama.html">Kampanya hesapla</a>
+    <a href="puan-hatirlatici.html" aria-current="page">Hatırlatıcı</a>
+    <a href="puanlarim.html">Tüm puanlarım</a>
+    <a href="puan-silinme-tarihleri.html">Silinme tarihleri</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Puanların silinmesin</h1>
+  <p class="lead">Puanının silinme tarihini gir, telefonunun takvimine hatırlatma ekle. Üyelik yok, bilgilerin bize gelmez.</p>
+  <section class="card">
+    <div class="row">
+      <div class="field"><label for="h-prog">Puan türü</label><select id="h-prog"><option value="bonus">Bonus</option><option value="maxipuan" selected>MaxiPuan</option><option value="worldpuan">Worldpuan</option><option value="parafpara">ParafPara</option><option value="chippara">chip-para</option><option value="bankkartlira">Bankkart Lira</option></select></div>
+      <div class="field"><label for="h-miktar">Puan miktarı (isteğe bağlı)</label><input id="h-miktar" inputmode="decimal" placeholder="örn. 2.500"></div>
+      <div class="field"><label for="h-tarih">Silinme tarihi</label><input id="h-tarih" type="date"></div>
+      <div class="field"><label for="h-once">Kaç gün önce hatırlatayım?</label><select id="h-once"><option value="3">3 gün önce</option><option value="7" selected>7 gün önce</option><option value="14">14 gün önce</option><option value="30">30 gün önce</option></select></div>
+    </div>
+    <p class="uyari" id="h-ipucu"></p>
+    <div class="sonuc" aria-live="polite"><div class="kutu"><div class="etiket">Hatırlatma günü</div><div class="deger" id="h-gun">–</div><div class="alt" id="h-alt"></div></div></div>
+    <div class="paylas">
+      <a class="btn" id="h-google" href="#" target="_blank" rel="noopener">Google Takvim'e ekle</a>
+      <button class="btn ghost" id="h-ics">Telefon takvimine ekle (iPhone / Outlook)</button>
+    </div>
+    <p class="uyari" id="h-mesaj" role="status"></p>
+  </section>
+  <p class="uyari">Silinme tarihini bilmiyorsan <a href="puan-silinme-tarihleri.html">silinme kurallarına</a> bak ya da bankanın uygulamasındaki puan detayını kontrol et.</p>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>Hatırlatma nasıl çalışıyor?</summary><p>Seçtiğin gün için takvimine bir etkinlik eklenir. Telefonun o gün sana bildirim gönderir. Bilgilerin PuanPusula'ya gönderilmez.</p></details><details><summary>MaxiPuanlarımın silinme tarihini nereden bilirim?</summary><p>Kampanya dışı harcamalardan kazanılan MaxiPuanlar, kazanıldıkları yılı izleyen iki yılın sonunda (31 Aralık) silinir. Kampanya MaxiPuanlarının tarihi kampanya metninde yazar.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="gizlilik.html">Gizlilik</a> · Bilgiler 27.11.2026 tarihinde kontrol edilmiştir; bilgilendirme amaçlıdır, bankanızın güncel koşulları geçerlidir. PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var yil=new Date().getFullYear(); $("h-tarih").value=yil+"-12-31";
+  function iso(d){return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);}
+  function bilgi(){
+    var p=PP.bul($("h-prog").value), m=PP.oku($("h-miktar").value), t=$("h-tarih").value;
+    if(!t) return null;
+    var sil=new Date(t+"T00:00:00"), hat=new Date(sil); hat.setDate(hat.getDate()-(+$("h-once").value));
+    var miktar = m ? PP.sayi(m)+" "+p.birim+" ("+PP.tl(m*p.deger)+")" : p.birim+" puanların";
+    var silStr=sil.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+    return {p:p, sil:sil, hat:hat, baslik:"⏰ "+miktar+" "+silStr+" tarihinde siliniyor",
+      aciklama:"Kart puanların silinmeden harca. Puan değeri ve nerede kullanılır: https://puanpusula.com.tr/"+p.sayfa};
+  }
+  function g(){
+    var b=bilgi(); $("h-ipucu").textContent = $("h-prog").value==="maxipuan" ? "MaxiPuan: "+(yil-2)+" yılında kazandıkların 31 Aralık "+yil+" tarihinde silinir." : "";
+    if(!b){ $("h-gun").textContent="–"; return; }
+    $("h-gun").textContent=b.hat.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+    var kalan=Math.round((b.hat-new Date().setHours(0,0,0,0))/864e5);
+    $("h-alt").textContent= kalan<0 ? "Bu tarih geçti; daha yakın bir hatırlatma seç." : kalan+" gün sonra";
+    var bitis=new Date(b.hat); bitis.setDate(bitis.getDate()+1);
+    $("h-google").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(b.baslik)+"&dates="+iso(b.hat)+"/"+iso(bitis)+"&details="+encodeURIComponent(b.aciklama);
+  }
+  $("h-ics").addEventListener("click",function(){
+    var b=bilgi(); if(!b) return;
+    var bitis=new Date(b.hat); bitis.setDate(bitis.getDate()+1);
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PuanPusula//TR","BEGIN:VEVENT",
+      "UID:"+Date.now()+"@puanpusula.com.tr","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+      "DTSTART;VALUE=DATE:"+iso(b.hat),"DTEND;VALUE=DATE:"+iso(bitis),
+      "SUMMARY:"+b.baslik.replace(/[,;]/g,"\\$&"),"DESCRIPTION:"+b.aciklama.replace(/[,;]/g,"\\$&"),
+      "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+b.baslik.replace(/[,;]/g,"\\$&"),"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download="puan-hatirlatma.ics"; document.body.appendChild(a); a.click(); a.remove();
+    $("h-mesaj").textContent="Dosya indirildi. Açınca takvimine eklenir.";
+  });
+  document.querySelector("main").addEventListener("input",g);
+  document.querySelector("main").addEventListener("change",g);
+  g();
+})();</script>
+</body>
+</html>
