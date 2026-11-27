@@ -126,6 +126,12 @@ table.ders input.hata { border-color: var(--bad); }
 .tablo-kaydir { overflow-x: auto; }
 svg.grafik { width: 100%; height: auto; max-height: 300px; display: block; }
 
+.rozet { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.rozet.ok { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
+.rozet.uyar { background: color-mix(in srgb, #d98a00 18%, transparent); color: #b06f00; }
+@media (prefers-color-scheme: dark) { .rozet.uyar { color: #ffb84d; } }
+input.kucuk { width: 120px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
+
 footer.site { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 14px; }
 footer.site a { color: var(--muted); }
 

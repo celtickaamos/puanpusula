@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tüm Kart Puanlarım Toplam Kaç TL? | PuanPusula</title>
+<meta name="description" content="Bonus, MaxiPuan, Worldpuan, ParafPara, chip-para ve Bankkart Lira puanlarını tek seferde gir, toplam TL karşılığını gör. Ücretsiz, üyeliksiz.">
+<link rel="canonical" href="https://puanpusula.com.tr/puanlarim.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Hesapla</a>
+    <a href="puanlarim.html" aria-current="page">Tüm puanlarım</a>
+    <a href="puan-silinme-tarihleri.html">Silinme tarihleri</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Tüm puanların toplam kaç TL?</h1>
+  <p class="lead">Her karttaki puanını yaz, hepsinin toplam TL karşılığını gör. Bilgiler cihazından çıkmaz.</p>
+  <section class="card">
+    <table class="liste" id="tum"><thead><tr><th>Puan türü</th><th>Miktar</th><th class="sayi">TL</th></tr></thead><tbody>
+    <tr data-id="bonus"><td><a href="bonus-kac-tl.html">Bonus</a></td><td><input class="kucuk" inputmode="decimal" aria-label="Bonus miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr><tr data-id="maxipuan"><td><a href="maxipuan-kac-tl.html">MaxiPuan</a></td><td><input class="kucuk" inputmode="decimal" aria-label="MaxiPuan miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr><tr data-id="worldpuan"><td><a href="worldpuan-kac-tl.html">Worldpuan</a></td><td><input class="kucuk" inputmode="decimal" aria-label="Worldpuan miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr><tr data-id="parafpara"><td><a href="parafpara-kac-tl.html">ParafPara</a></td><td><input class="kucuk" inputmode="decimal" aria-label="ParafPara miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr><tr data-id="chippara"><td><a href="chip-para-kac-tl.html">chip-para</a></td><td><input class="kucuk" inputmode="decimal" aria-label="chip-para miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr><tr data-id="bankkartlira"><td><a href="bankkart-lira-kac-tl.html">Bankkart Lira</a></td><td><input class="kucuk" inputmode="decimal" aria-label="Bankkart Lira miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr>
+    </tbody></table>
+    <div class="sonuc" style="margin-top:14px" aria-live="polite"><div class="kutu"><div class="etiket">Toplam</div><div class="deger" id="toplam">0,00 TL</div><div class="alt">Bu kadar alışveriş değerin bankada duruyor.</div></div></div>
+  </section>
+
+<div class="reklam" aria-hidden="true"></div>
+
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="gizlilik.html">Gizlilik</a> · Bilgiler 27.11.2026 tarihinde kontrol edilmiştir; bilgilendirme amaçlıdır, bankanızın güncel koşulları geçerlidir. PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var t=document.getElementById("tum");
+  var KEY="pp_puanlar_v1", kayit={};
+  try{kayit=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
+  t.querySelectorAll("tr[data-id]").forEach(function(tr){var i=tr.querySelector("input"); if(kayit[tr.dataset.id]) i.value=kayit[tr.dataset.id];});
+  function hesap(){
+    var top=0;
+    t.querySelectorAll("tr[data-id]").forEach(function(tr){
+      var p=PP.bul(tr.dataset.id), v=tr.querySelector("input").value, m=PP.oku(v)*p.deger;
+      kayit[tr.dataset.id]=v; top+=m; tr.querySelector(".tl").textContent=PP.tl(m);
+    });
+    document.getElementById("toplam").textContent=PP.tl(top);
+    try{localStorage.setItem(KEY,JSON.stringify(kayit));}catch(e){}
+  }
+  t.addEventListener("input",hesap); hesap();
+})();</script>
+</body>
+</html>
