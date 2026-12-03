@@ -62,6 +62,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -238,8 +239,48 @@ svg.grafik { width: 100%; height: auto; max-height: 300px; display: block; }
 .soz span { color: var(--muted); font-size: 14px; }
 input.kucuk { width: 120px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
 
-footer.site { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: 14px; background: var(--surface); }
+/* Sayfa yolu */
+.yol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.yol a { color: var(--muted); text-decoration: none; }
+.yol a:hover { color: var(--brand); text-decoration: underline; }
+.yol [aria-current] { color: var(--heading); font-weight: 600; }
+
+.guncel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 13px; color: var(--muted); margin: -10px 0 20px; }
+.guncel .kat-etiket { margin: 0; }
+.guncel a { color: var(--brand); }
+
+/* Sonuç işlemleri */
+.sonuc-islem { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.sonuc-islem button {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--heading);
+}
+.sonuc-islem button:hover { border-color: var(--brand-2); color: var(--brand); }
+.sonuc-islem .wp { color: #128c4a; }
+
+/* Kurumsal sayfalar */
+.ilke { padding-left: 20px; margin: 8px 0 16px; }
+.ilke li { margin-bottom: 10px; }
+.iletisim .etiket { display: block; font-size: 13px; color: var(--muted); }
+.iletisim .eposta { font-size: 22px; font-weight: 700; color: var(--heading); text-decoration: none; word-break: break-all; }
+.bulunamadi { text-align: center; padding: 32px 0 8px; }
+.bulunamadi .kod {
+  font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.bulunamadi .lead { margin: 8px auto 20px; }
+
+/* Alt bilgi */
+footer.site { border-top: 1px solid var(--line); padding: 32px 0 36px; color: var(--muted); font-size: 14px; background: var(--surface); }
 footer.site a { color: var(--muted); }
+.alt-bilgi { display: grid; grid-template-columns: 1.2fr 2fr; gap: 16px 32px; align-items: start; }
+.alt-bilgi .logo { font-size: 18px; }
+.alt-bilgi p { margin: 8px 0 0; }
+.alt-bilgi nav { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: flex-end; }
+.alt-bilgi nav a { text-decoration: none; font-weight: 500; }
+.alt-bilgi nav a:hover { color: var(--brand); }
+.kucuk-not { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 16px; font-size: 12.5px; }
+@media (max-width: 640px) { .alt-bilgi { grid-template-columns: 1fr; } .alt-bilgi nav { justify-content: flex-start; } }
 
 @media (max-width: 560px) {
   h1 { font-size: 26px; }

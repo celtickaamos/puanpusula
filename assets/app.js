@@ -74,7 +74,8 @@
         }
         html += '<div class="field"' + (a.tip === "metin" ? ' style="grid-column:1/-1"' : "") + '><label for="' + id + '">' + a.label + "</label>" + inp + "</div>";
       });
-      html += '</div><div class="sonuc" aria-live="polite"></div></section>';
+      html += '</div><div class="sonuc" aria-live="polite"></div>' +
+        '<div class="sonuc-islem" hidden><button type="button" class="kopyala">⧉ Sonucu kopyala</button><button type="button" class="wp">↗ WhatsApp\'ta paylaş</button></div></section>';
       var el = document.createElement("div");
       el.innerHTML = html;
       var card = el.firstChild;
@@ -88,9 +89,26 @@
         s: function (id) { return card.querySelector("#" + pre + id).value; },
         d: function (id) { var v = card.querySelector("#" + pre + id).value; return v ? new Date(v + "T00:00:00") : null; }
       };
+      var sonR = null, islem = card.querySelector(".sonuc-islem");
+      function metin() {
+        var baslik = (document.querySelector("h1") || {}).textContent || "PuanPusula";
+        return baslik + (b.baslik ? " – " + b.baslik : "") + "\n" +
+          sonR.map(function (k) { return k[0] + ": " + String(k[1]).replace(/<[^>]+>/g, ""); }).join("\n") +
+          "\n" + location.origin + location.pathname;
+      }
+      islem.querySelector(".kopyala").addEventListener("click", function () {
+        var btn = this, t = metin();
+        function ok() { btn.textContent = "✓ Kopyalandı"; setTimeout(function () { btn.textContent = "⧉ Sonucu kopyala"; }, 2000); }
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (e) {} ta.remove(); }
+      });
+      islem.querySelector(".wp").addEventListener("click", function () {
+        window.open("https://wa.me/?text=" + encodeURIComponent(metin()), "_blank", "noopener");
+      });
       function calis() {
         var r = null;
         try { r = b.hesap(g); } catch (e) { r = null; }
+        sonR = r && r.length ? r : null;
+        islem.hidden = !sonR;
         card.querySelector(".sonuc").innerHTML = (r && r.length ? r : [["Sonuç", "Değerleri gir", ""]]).map(function (k, j) {
           return '<div class="kutu' + (r && r.length ? "" : " pasif") + '"><div class="etiket">' + k[0] + '</div><div class="deger"' + (j > 0 ? ' style="font-size:20px"' : "") + ">" + k[1] + '</div><div class="alt">' + (k[2] || "") + "</div></div>";
         }).join("");
