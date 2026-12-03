@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx7jlh45">
+<link rel="stylesheet" href="/assets/style.css?v=mx7k2lzl">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kıdem tazminatı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Her tam çalışma yılı için 30 günlük brüt ücret ödenir; artan süre için orantılı hesaplanır. Ücret, kıdem tazminatı tavanını aşamaz. Tutardan yalnızca damga vergisi (%0,759) kesilir."}},{"@type":"Question","name":"2026 kıdem tazminatı tavanı ne kadar?","acceptedAnswer":{"@type":"Answer","text":"1 Temmuz – 31 Aralık 2026 dönemi için 73.729,87 TL'dir."}},{"@type":"Question","name":"Hangi ücret esas alınır?","acceptedAnswer":{"@type":"Answer","text":"Son brüt ücrete düzenli verilen yemek, yol gibi yardımlar eklenerek bulunan ücret esas alınır. Bu yardımları brüt ücrete ekleyerek girebilirsin."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tüm araçlar","item":"https://puanpusula.com.tr/"},{"@type":"ListItem","position":2,"name":"Çalışma ve ev","item":"https://puanpusula.com.tr/#calisma"},{"@type":"ListItem","position":3,"name":"Kıdem tazminatı hesaplama (2026)","item":"https://puanpusula.com.tr/kidem-tazminati-hesaplama.html"}]}</script>
 </head>
@@ -57,8 +57,8 @@
   <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kvkk-aydinlatma.html">KVKK</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></nav>
   <p class="kucuk-not">© 2026 PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri 03.12.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
 </div></footer>
-<script src="/assets/programlar.js?v=mx7jlh45"></script>
-<script src="/assets/app.js?v=mx7jlh45"></script>
+<script src="/assets/programlar.js?v=mx7k2lzl"></script>
+<script src="/assets/app.js?v=mx7k2lzl"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"a","label":"İşe giriş tarihi","tip":"date"},{"id":"c","label":"İşten çıkış tarihi","tip":"date","bugun":true},{"id":"m","label":"Son aylık brüt ücret (TL)","ph":"örn. 60.000"}],hesap:function (g) {
           var a = g.d("a"), c = g.d("c"), m = g.n("m"); if (!a || !c || !m || c <= a) return null;
           var TAVAN = 73729.87, gun = Math.round((c - a) / 864e5), esas = Math.min(m, TAVAN), brut = esas * gun / 365, dv = brut * 0.00759;
@@ -68,5 +68,6 @@
           return [["Net kıdem tazminatı", PP.tl(brut - dv), not.join(". ")], ["Brüt tutar", PP.tl(brut)], ["Damga vergisi", PP.tl(dv)],
             ["Hesaba esas ücret", PP.tl(esas), m > TAVAN ? "Tavan uygulandı" : y + " yıl " + (gun - y * 365) + " gün çalışma"]];
         }}]);</script>
+
 </body>
 </html>

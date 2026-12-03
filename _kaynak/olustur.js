@@ -12,6 +12,14 @@ const BUGUN = new Date().toISOString().slice(0, 10);
 const SURUM = Date.now().toString(36); // her üretimde değişir, önbelleği tazeler
 const TARIH_TR = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 const EPOSTA = "previewprojectteam@gmail.com";
+const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, "ayarlar.json"), "utf8"));
+const CF = (AYAR.cloudflareAnalyticsToken || "").trim();
+const ANALITIK = CF
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF.replace(/[^a-zA-Z0-9]/g, "")}"}'></script>`
+  : "";
+const ANALITIK_METNI = CF
+  ? "Ziyaretçi sayılarını ölçmek için Cloudflare Web Analytics kullanılır. Bu hizmet çerez kullanmaz ve tarayıcıda kalıcı bir tanımlayıcı saklamaz; sayfa adresi, yönlendiren site, tarayıcı ve ülke gibi toplu istatistikler üretir. Ayrıntılar için Cloudflare'in gizlilik politikasına bakabilirsin."
+  : "";
 
 // programlar.js tarayıcı için yazıldı; window nesnesini taklit ederek okuyoruz
 const window = {};
@@ -103,6 +111,7 @@ ${faqHtml}
 <script src="/assets/programlar.js?v=${SURUM}"></script>
 <script src="/assets/app.js?v=${SURUM}"></script>
 ${script ? `<script>${script}</script>` : ""}
+${ANALITIK}
 </body>
 </html>
 `;
@@ -465,6 +474,7 @@ ARACLAR.forEach((a) => {
 const KART_ARACLARI = [
   { dosya: "kart-puani-hesaplama.html", h1: "Kart puanı kaç TL?", kisa: "Bonus, MaxiPuan, Worldpuan ve diğerleri." },
   { dosya: "kampanya-hesaplama.html", h1: "Kart kampanyası hesaplama", kisa: "Kampanya gerçekte yüzde kaç indirim?" },
+  { dosya: "yil-sonu-puan-silinme.html", h1: "2026 yıl sonu puan silinme", kisa: "31 Aralık'ta hangi puanlar silinir?" },
   { dosya: "puan-silinme-tarihleri.html", h1: "Puan silinme tarihleri", kisa: "Puanların ne zaman silinir?" },
   { dosya: "puan-hatirlatici.html", h1: "Puan silinme hatırlatıcı", kisa: "Silinme tarihini takvimine ekle." },
 ];
@@ -482,6 +492,11 @@ dosyalar["index.html"] = sayfa({
     <div class="field"><label for="ara">Ne hesaplamak istiyorsun?</label><input id="ara" placeholder="örn. maaş, kdv, kıdem, yüzde" autocomplete="off"></div>
     <div class="cipler"><span>${ARACLAR.length + KART_ARACLARI.length} hesaplama aracı</span><span>2026 güncel oranlar</span><span>Üyelik yok</span><span>Verilerin cihazında kalır</span></div>
   </section>
+  <a class="card yil-sonu" href="/yil-sonu-puan-silinme.html">
+    <span class="rozet uyar">Aralık 2026</span>
+    <strong>Kart puanların yıl sonunda silinebilir mi?</strong>
+    <span>2024'te kazanılan MaxiPuanlar 31 Aralık'ta siliniyor. Bonus, Worldpuan ve chip-parada durum farklı. Hangi puanların risk altında olduğunu gör →</span>
+  </a>
   ${KATEGORILER.map((k) => katBolum(k, ARACLAR.filter((a) => a.kategori === k))).join("\n  ")}
   ${katBolum("Kart puanları", KART_ARACLARI)}
 `,
@@ -589,6 +604,75 @@ dosyalar["404.html"] = sayfa({
 });
 
 /* ---------- Gizlilik ---------- */
+/* ---------- Yıl sonu puan silinme rehberi ---------- */
+const YIL_SONU = [
+  ["MaxiPuan", "maxipuan-kac-tl.html", "Kazanıldığı yılı izleyen 2 yılın sonunda silinir", "Kampanya metnindeki tarihte", "<strong>Evet:</strong> 2024'te kazanılan (kampanya dışı) MaxiPuanlar 31.12.2026'da silinir", "Maximum SSS", "https://www.maximum.com.tr/sikca-sorulan-sorular"],
+  ["Bonus", "bonus-kac-tl.html", "Son kullanma tarihi yok", "Kampanya metnindeki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Bonusları", "Garanti BBVA SSS", "https://www.garantibbva.com.tr/sikca-sorulan-sorular/kredi-kartlari"],
+  ["Worldpuan", "worldpuan-kac-tl.html", "Son kullanma tarihi yok, ertesi yıla devreder", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Worldpuanları", "Yapı Kredi SSS", "https://www.yapikredi.com.tr/isim-icin/sinirsiz-bankacilik/sikca-sorulan-sorular/kartlar-ve-uye-isyeri/kredi-kartlari/worldpuan-/6705"],
+  ["chip-para", "chip-para-kac-tl.html", "Süre sınırı olmadan biriktirilebilir", "Kampanya metnindeki kısıtlara bağlı", "Sadece süreli kampanya chip-paraları", "Akbank Axess", "https://www.akbank.com/tr-tr/urunler/sayfalar/axess.aspx"],
+  ["Bankkart Lira", "bankkart-lira-kac-tl.html", "Ertesi yıla aktarılır", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Bankkart Liraları", "Ziraat Bankası SSS", "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/bankkart"],
+  ["ParafPara", "parafpara-kac-tl.html", "Resmi kaynakta doğrulayamadık", "Kampanya metnindeki tarihte", "Kampanya metnini ve Paraf uygulamasını kontrol edin", "Paraf", "https://www.paraf.com.tr/"],
+];
+dosyalar["yil-sonu-puan-silinme.html"] = sayfa({
+  dosya: "yil-sonu-puan-silinme.html",
+  baslik: "2026 Yıl Sonunda Hangi Kart Puanları Silinir? | PuanPusula",
+  aciklama: "MaxiPuan, Bonus, Worldpuan, chip-para, Bankkart Lira ve ParafPara: 31 Aralık 2026'da hangi puanlar silinir, hangileri silinmez? Resmi kaynaklı rehber.",
+  yol: [["Tüm araçlar", "/"], ["Kart puanları", "/#kart"], ["Yıl sonu puan silinme", "/yil-sonu-puan-silinme.html"]],
+  icerik: `
+  <h1>2026 yıl sonunda hangi kart puanları silinir?</h1>
+  <p class="lead">Kısa cevap: <strong>Bütün puanlar yıl sonunda silinmez.</strong> Standart puanların çoğu süresizdir; asıl risk <strong>2024'te kazanılan MaxiPuanlar</strong> ve son günü yıl sonuna denk gelen <strong>kampanya puanlarıdır</strong>.</p>
+  <p class="guncel"><span class="kat-etiket" data-k="kart">★ Kart puanları</span> Son kontrol: ${TARIH_TR} · Bankaların resmi açıklamalarına dayanır</p>
+
+  <div class="card vurgu-kart" data-k="kart">
+    <h2>31 Aralık 2026'da silinme riski olanlar</h2>
+    <ul class="ilke">
+      <li><strong>MaxiPuan:</strong> 2024 yılında kampanya dışı harcamalardan kazanılan MaxiPuanlar <strong>31 Aralık 2026</strong>'da silinir. <a href="/puan-silinme-tarihleri.html">MaxiPuan silinme tarihi hesaplayıcı →</a></li>
+      <li><strong>Kampanya puanları (tüm bankalar):</strong> Kampanyayla kazanılan puanların son günü kampanya metninde yazar. Son günü 31 Aralık olanlar ertesi gün geri alınır.</li>
+    </ul>
+    <div class="paylas"><a class="btn" href="/puan-hatirlatici.html">Silinme tarihini takvimime ekle</a><a class="btn ghost" href="/puanlarim.html">Tüm puanlarımı hesapla</a></div>
+  </div>
+
+  <h2>Programlara göre silinme kuralları</h2>
+  <div class="card tablo-kaydir">
+    <table class="liste"><thead><tr><th>Program</th><th>Standart puan</th><th>Kampanya puanı</th><th>31.12.2026'da etkilenen</th><th>Kaynak</th></tr></thead><tbody>
+    ${YIL_SONU.map(([ad, s, std, kmp, etk, kAd, k]) => `<tr><td><a href="/${s}">${kac(ad)}</a></td><td>${kac(std)}</td><td>${kac(kmp)}</td><td>${etk}</td><td><a href="${k}" rel="noopener nofollow">${kac(kAd)}</a></td></tr>`).join("")}
+    </tbody></table>
+  </div>
+
+  <h2>Standart puan ile kampanya puanı arasındaki fark</h2>
+  <div class="card">
+    <p style="margin-top:0"><strong>Standart puan:</strong> Kartla yaptığın normal harcamalardan, programın genel kuralıyla kazandığın puandır. Bonus, Worldpuan ve chip-parada bu puanların süresi yoktur; MaxiPuanda ise kazanıldığı yılı izleyen iki yılın sonunda silinir.</p>
+    <p style="margin-bottom:0"><strong>Kampanya puanı:</strong> “X TL harcamana Y TL puan” gibi kampanyalarla yüklenen ek puandır. Bankalar bu puanlara ayrı bir son kullanma tarihi koyabilir; tarih kampanya metninde yazar ve süresi dolan puanlar geri alınır.</p>
+  </div>
+
+  <h2>Puanlarının son kullanma tarihini nasıl öğrenirsin?</h2>
+  <div class="card">
+    <ul class="ilke" style="margin-top:0">
+      <li>Bankanın mobil uygulamasında ya da internet şubesinde kartının puan detayına bak; kampanya puanlarının çoğunda son kullanma tarihi burada görünür.</li>
+      <li>Katıldığın kampanyanın metnini aç; “kullanılmayan puanlar … tarihinde geri alınacaktır” ifadesini ara.</li>
+      <li>Emin olamazsan bankanın müşteri hizmetlerine sor.</li>
+    </ul>
+  </div>
+
+  <h2>Silinecek puanları nasıl değerlendirebilirsin?</h2>
+  <div class="card">
+    <ul class="ilke" style="margin-top:0">
+      <li>Zaten yapacağın market, akaryakıt veya fatura harcamalarında puanla ödeme seçeneğini kullan.</li>
+      <li>Önce <a href="/puanlarim.html">bütün puanlarının toplam değerini</a> gör, sonra silinme tarihi en yakın olandan başla.</li>
+      <li>Son tarihi <a href="/puan-hatirlatici.html">takvimine hatırlatma olarak ekle</a>; birkaç gün önce bildirim gelsin.</li>
+      <li>Sadece puan harcamak için ihtiyacın olmayan bir şey alma; puanın değeri, gereksiz harcamanın yerini tutmaz.</li>
+    </ul>
+  </div>
+  <p class="uyari">Bu sayfa bankaların kamuya açık açıklamalarına dayanır ve bilgilendirme amaçlıdır. Kendi puanlarının durumu için bankanın uygulamasını esas al.</p>
+`,
+  faq: [
+    ["Bütün kredi kartı puanları yıl sonunda silinir mi?", "Hayır. Bankaların açıklamalarına göre Bonus, Worldpuan ve chip-paranın standart puanlarının son kullanma tarihi yoktur; Bankkart Lira ertesi yıla aktarılır. Yıl sonunda asıl risk 2024'te kazanılan MaxiPuanlar ve son günü yıl sonuna denk gelen kampanya puanlarıdır."],
+    ["MaxiPuanlarım ne zaman silinir?", "Kampanya dışı harcamalardan bir takvim yılında kazanılan MaxiPuanlar, izleyen iki yılın sonunda silinir. 2024'te kazanılanlar 31 Aralık 2026'da silinir."],
+    ["Worldpuan yıl sonunda silinir mi?", "Yapı Kredi'ye göre kampanyalar dışında kazanılan Worldpuanların son kullanma tarihi yoktur ve ertesi yıla devreder. Süreli kampanya Worldpuanları ise kampanya duyurusundaki tarihte geri alınır."],
+    ["Kampanya puanlarımın son tarihini nereden öğrenirim?", "Bankanın mobil uygulamasındaki puan detayından ve katıldığın kampanyanın metninden öğrenebilirsin."],
+  ],
+});
+
 dosyalar["kullanim-kosullari.html"] = sayfa({
   dosya: "kullanim-kosullari.html",
   baslik: "Kullanım Koşulları ve Sorumluluk Reddi | PuanPusula",
@@ -626,8 +710,9 @@ dosyalar["kvkk-aydinlatma.html"] = sayfa({
     <p>Bize e-posta ile ulaşırsan, e-posta adresin ve mesajın yalnızca talebini yanıtlamak amacıyla, yasal saklama süreleri boyunca işlenir; üçüncü kişilerle paylaşılmaz.</p>
     <h2>Teknik hizmet sağlayıcılar</h2>
     <p>Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts üzerinden yüklenir. Bu hizmetler, sayfanın sunulması için teknik olarak IP adresi gibi bağlantı bilgilerini işleyebilir. İlgili hizmetlerin kendi gizlilik politikaları geçerlidir.</p>
+    ${ANALITIK_METNI ? `<h2>Ziyaretçi istatistikleri</h2><p>${ANALITIK_METNI}</p>` : ""}
     <h2>Çerezler</h2>
-    <p>PuanPusula şu anda reklam veya takip çerezi kullanmamaktadır. İleride ziyaretçi istatistikleri veya reklam hizmetleri eklenirse, bu metin güncellenecek ve gerekiyorsa açık rızan istenecektir.</p>
+    <p>PuanPusula şu anda reklam veya takip çerezi kullanmamaktadır. İleride reklam hizmetleri eklenirse bu metin güncellenecek ve gerekiyorsa açık rızan istenecektir.</p>
     <h2>Hakların</h2>
     <p style="margin-bottom:0">6698 sayılı KVKK'nın 11. maddesi kapsamındaki taleplerin için <a href="mailto:${EPOSTA}">${EPOSTA}</a> adresine yazabilirsin.</p>
   </div>
@@ -645,6 +730,7 @@ dosyalar["gizlilik.html"] = sayfa({
   <div class="card">
     <p style="margin-top:0">PuanPusula'daki hesaplamalar tamamen senin tarayıcında yapılır. Girdiğin rakamlar bize veya başka bir sunucuya gönderilmez; bazı araçlar (örneğin kart puanlarım) kolaylık için bu rakamları yalnızca kendi tarayıcında saklar. Kart numarası, banka şifresi gibi bilgiler hiçbir zaman istenmez.</p>
     <p>Sitenin yazı tipi Google Fonts üzerinden yüklenir; bu sırada tarayıcın Google sunucularına bağlanır. Site GitHub Pages üzerinde barındırılır.</p>
+    ${ANALITIK_METNI ? `<p>${ANALITIK_METNI}</p>` : ""}
     <p>Sorularını <a href="mailto:${EPOSTA}">${EPOSTA}</a> adresine iletebilirsin.</p>
     <p>Sitede ileride Google AdSense reklamları gösterilebilir. Google ve iş ortakları, ilgi alanına uygun reklam göstermek için çerez kullanabilir. Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" rel="noopener">Google Reklam Ayarları</a> üzerinden kapatabilirsin.</p>
     <p style="margin-bottom:0">Sitedeki bilgiler bilgilendirme amaçlıdır ve yatırım veya finansal tavsiye değildir. PuanPusula hiçbir bankayla bağlantılı değildir.</p>

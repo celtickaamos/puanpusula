@@ -239,6 +239,18 @@ svg.grafik { width: 100%; height: auto; max-height: 300px; display: block; }
 .soz span { color: var(--muted); font-size: 14px; }
 input.kucuk { width: 120px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
 
+/* Yıl sonu vurgu kartı (ana sayfa) */
+a.card.yil-sonu {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; margin: 20px 0 4px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface));
+}
+a.card.yil-sonu strong { font-size: 19px; color: var(--heading); }
+a.card.yil-sonu span:not(.rozet) { color: var(--text); font-size: 15px; }
+a.card.yil-sonu .rozet { align-self: flex-start; }
+a.card.yil-sonu:hover { border-color: var(--accent); }
+.vurgu-kart { border-left: 4px solid var(--accent); }
+
 /* Sayfa yolu */
 .yol { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 .yol a { color: var(--muted); text-decoration: none; }

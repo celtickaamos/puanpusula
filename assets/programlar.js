@@ -40,9 +40,9 @@ window.PROGRAMLAR = [
     banka: "Yapı Kredi ve World ortağı bankalar",
     deger: 0.005,
     dogrulama: "yaygin",
-    kaynakAd: "World Mobil uygulaması (teyit için)",
-    kaynak: "https://www.worldcard.com.tr/",
-    silinme: "Kaynaklara göre standart Worldpuanların kart kullanımda olduğu sürece son kullanma tarihi yoktur; kampanya puanlarında kurallar farklı olabilir. Kendi puanlarınızın süresini World Mobil uygulamasından kontrol edin.",
+    kaynakAd: "Yapı Kredi Worldpuan SSS",
+    kaynak: "https://www.yapikredi.com.tr/isim-icin/sinirsiz-bankacilik/sikca-sorulan-sorular/kartlar-ve-uye-isyeri/kredi-kartlari/worldpuan-/6705",
+    silinme: "Yapı Kredi'ye göre kampanyalar dışında kazanılan Worldpuanların son kullanma tarihi yoktur; yıl içinde kullanılmayan puanlar ertesi yıla devreder. Bazı kampanyalarla kazanılan Worldpuanlar için son kullanma tarihi belirlenebilir; bu tarih kampanya duyurusunda yazar ve süresi dolan puanlar geri alınır.",
     not: "World Mobil ve kampanya metinleri puanı çoğu zaman doğrudan TL karşılığıyla gösterir. Ekranda “TL” yazıyorsa ayrıca 200'e bölmeyin.",
     sayfa: "worldpuan-kac-tl.html"
   },
@@ -79,7 +79,7 @@ window.PROGRAMLAR = [
     dogrulama: "resmi",
     kaynakAd: "Ziraat Bankası Bankkart SSS",
     kaynak: "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/bankkart",
-    silinme: "Genel bir silinme kuralını resmi kaynakta doğrulayamadık. Ziraat'e göre Bankkart Liralar nakde çevrilemez ve kredi kartı borcundan düşülemez. Kampanyayla kazanılan Bankkart Liraların süresi kampanya metninde yazar.",
+    silinme: "Ziraat'e göre kampanyalar dışında kazanılan Bankkart Liralar yıl içinde kullanılmazsa ertesi yıla aktarılır. Kampanyalarla kazanılan Bankkart Liralar için son kullanma tarihi belirlenebilir ve kampanya duyurusunda yazar; süresi dolanlar geri alınır. Bankkart Liralar nakde çevrilemez ve kredi kartı borcundan düşülemez.",
     sayfa: "bankkart-lira-kac-tl.html"
   }
 ];
