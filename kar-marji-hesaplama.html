@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx7kjk6h">
+<link rel="stylesheet" href="/assets/style.css?v=mx7kw0ha">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kâr oranı ile kâr marjı arasındaki fark nedir?","acceptedAnswer":{"@type":"Answer","text":"Kâr oranı kârın maliyete, kâr marjı ise kârın satış fiyatına oranıdır. 400'e alıp 600'e satınca kâr oranı %50, kâr marjı %33,3'tür."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tüm araçlar","item":"https://puanpusula.com.tr/"},{"@type":"ListItem","position":2,"name":"Alışveriş ve iş","item":"https://puanpusula.com.tr/#alisveris"},{"@type":"ListItem","position":3,"name":"Kâr marjı hesaplama","item":"https://puanpusula.com.tr/kar-marji-hesaplama.html"}]}</script>
 </head>
@@ -57,8 +57,8 @@
   <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kvkk-aydinlatma.html">KVKK</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></nav>
   <p class="kucuk-not">© 2026 PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri 03.12.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
 </div></footer>
-<script src="/assets/programlar.js?v=mx7kjk6h"></script>
-<script src="/assets/app.js?v=mx7kjk6h"></script>
+<script src="/assets/programlar.js?v=mx7kw0ha"></script>
+<script src="/assets/app.js?v=mx7kw0ha"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"Kâr ve marj",alanlar:[{"id":"a","label":"Alış / maliyet (TL)","ph":"örn. 400"},{"id":"s","label":"Satış fiyatı (TL)","ph":"örn. 600"}],hesap:function (g) { if (!g.n("a") || !g.n("s")) return null; var k = g.n("s") - g.n("a");
           return [["Kâr", PP.tl(k)], ["Kâr oranı (maliyete göre)", "%" + PP.say(k / g.n("a") * 100, 1)], ["Kâr marjı (satışa göre)", "%" + PP.say(k / g.n("s") * 100, 1)]]; }},{baslik:"İstediğim marj için satış fiyatı",alanlar:[{"id":"a","label":"Maliyet (TL)","ph":"örn. 400"},{"id":"m","label":"Hedef kâr marjı (%)","ph":"örn. 30"}],hesap:function (g) { if (!g.n("a") || g.bos("m") || g.n("m") >= 100) return null; var s = g.n("a") / (1 - g.n("m") / 100);
           return [["Satış fiyatı", PP.tl(s)], ["Kâr", PP.tl(s - g.n("a"))]]; }}]);</script>

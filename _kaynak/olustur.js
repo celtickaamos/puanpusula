@@ -191,6 +191,7 @@ PROG.forEach((p) => {
     </tbody></table>
   </div>
 
+  ${p.kullanim ? `<a class="card yil-sonu" href="/${p.sayfa.replace("-kac-tl.html", "-nerede-kullanilir.html")}"><strong>${kac(p.ad)} nerede kullanılır?</strong><span>Puanını nerede ve nasıl harcayacağını, geçerli işyerlerini nasıl bulacağını öğren →</span></a>` : ""}
   <h2>${kac(p.ad)} ne zaman silinir?</h2>
   <div class="card"><p style="margin:0">${kac(p.silinme)}</p></div>
 
@@ -202,6 +203,58 @@ PROG.forEach((p) => {
       [`${p.ad} ne zaman silinir?`, p.silinme],
     ],
     script: `PP.hesaplayici(document.getElementById("hesap"), "${p.id}");`,
+  });
+});
+
+/* ---------- Puan nerede kullanılır rehberleri ---------- */
+PROG.filter((p) => p.kullanim).forEach((p) => {
+  const d = p.sayfa.replace("-kac-tl.html", "-nerede-kullanilir.html");
+  const u = p.kullanim;
+  dosyalar[d] = sayfa({
+    dosya: d,
+    baslik: `${p.ad} Nerede Kullanılır? Nasıl Harcanır? (2026) | PuanPusula`,
+    aciklama: `${p.ad} nerede ve nasıl kullanılır, geçerli üye işyerleri nasıl bulunur, kısıtlar neler? ${kac(p.banka)} için resmi kaynaklı rehber.`,
+    yol: [["Tüm araçlar", "/"], ["Kart puanları", "/#kart"], [`${p.ad} nerede kullanılır?`, "/" + d]],
+    icerik: `
+  <h1>${kac(p.ad)} nerede kullanılır?</h1>
+  <p class="lead">${kac(u.nerede)}</p>
+  <p class="guncel"><span class="kat-etiket" data-k="kart">★ Kart puanları</span> Son kontrol: ${KONTROL} · Kaynak: <a href="${p.kaynak}" rel="noopener nofollow">${kac(p.kaynakAd)}</a></p>
+
+  <div class="sonuc" style="margin-bottom:16px">
+    <div class="kutu"><div class="etiket">Değeri</div><div class="deger">${oran(p)}</div><div class="alt"><a href="/${p.sayfa}" style="color:inherit">Kaç TL eder? Hesapla →</a></div></div>
+    <div class="kutu"><div class="etiket">Son kullanma</div><div class="deger" style="font-size:16px;line-height:1.35">${kac(p.silinme.split(". ")[0])}.</div></div>
+  </div>
+
+  <h2>Nasıl harcanır?</h2>
+  <div class="card">
+    <ol class="ilke" style="margin-top:0">
+      <li><strong>Mağazada:</strong> Ödemeden önce kasiyere ${kac(p.birim)} ile ödemek istediğini söyle; kartın POS'tan bu şekilde geçirilir. Puanın yetmezse kalan tutar genellikle kartından tahsil edilir.</li>
+      <li><strong>İnternette:</strong> Site ${kac(p.ad)} kabul ediyorsa ödeme adımında “puan kullan” benzeri bir seçenek çıkar. Bu seçenek yoksa o sitede puanını kullanamazsın.</li>
+      <li><strong>Emin değilsen:</strong> Ödeme yapmadan önce sor; puan kullanımı işyerinin anlaşmasına bağlıdır, her mağazada geçmeyebilir.</li>
+    </ol>
+  </div>
+
+  <h2>${kac(p.ad)} geçen işyerlerini nasıl bulursun?</h2>
+  <div class="card">
+    <p style="margin-top:0">${kac(u.bul)}</p>
+    <p class="uyari" style="margin-bottom:0"><strong>Neden işletme listesi vermiyoruz?</strong> Banka resmi bir liste yayımlamıyor ve anlaşmalar sık değişiyor. İnternetteki bazı “puan geçen yerler” listelerinde hatalı ya da eski bilgiler gördük. Yanlış bilgi verip seni kasada zor durumda bırakmak yerine, kesin bilgiyi nereden öğreneceğini gösteriyoruz.</p>
+  </div>
+
+  <h2>Bilmen gerekenler</h2>
+  <div class="card"><ul class="ilke" style="margin:0">${u.kisit.map((k) => `<li>${kac(k)}</li>`).join("")}</ul></div>
+
+  <h2>İlgili araçlar</h2>
+  <div class="grid-kart" data-k="kart">
+    <a class="card" href="/${p.sayfa}"><i class="ikon">★</i><div><strong>${kac(p.ad)} kaç TL?</strong><span>Puanının TL karşılığını hesapla.</span></div></a>
+    <a class="card" href="/puan-hatirlatici.html"><i class="ikon">◷</i><div><strong>Silinme hatırlatıcı</strong><span>Son kullanma tarihini takvimine ekle.</span></div></a>
+    <a class="card" href="/kampanya-hesaplama.html"><i class="ikon">%</i><div><strong>Kampanya hesaplayıcı</strong><span>Kampanya gerçekte yüzde kaç kazandırıyor?</span></div></a>
+  </div>
+`,
+    faq: [
+      [`${p.ad} nerede kullanılır?`, u.nerede],
+      [`${p.ad} geçen yerleri nasıl öğrenirim?`, u.bul],
+      [`${p.ad} nakde çevrilebilir mi?`, p.id === "bankkartlira" ? "Hayır. Ziraat'e göre Bankkart Liralar nakde çevrilemez ve kredi kartı borcundan düşülemez." : `${p.ad} programının resmi açıklamalarında nakde çevirme seçeneği yer almıyor; puanlar üye işyerlerinde alışverişte kullanılır.`],
+    ],
   });
 });
 
@@ -608,9 +661,9 @@ dosyalar["404.html"] = sayfa({
 const YIL_SONU = [
   ["MaxiPuan", "maxipuan-kac-tl.html", "Kazanıldığı yılı izleyen 2 yılın sonunda silinir", "Kampanya metnindeki tarihte", "<strong>Evet:</strong> 2024'te kazanılan (kampanya dışı) MaxiPuanlar 31.12.2026'da silinir", "Maximum SSS", "https://www.maximum.com.tr/sikca-sorulan-sorular"],
   ["Bonus", "bonus-kac-tl.html", "Son kullanma tarihi yok", "Kampanya metnindeki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Bonusları", "Garanti BBVA SSS", "https://www.garantibbva.com.tr/sikca-sorulan-sorular/kredi-kartlari"],
-  ["Worldpuan", "worldpuan-kac-tl.html", "Son kullanma tarihi yok, ertesi yıla devreder", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Worldpuanları", "Yapı Kredi SSS", "https://www.yapikredi.com.tr/isim-icin/sinirsiz-bankacilik/sikca-sorulan-sorular/kartlar-ve-uye-isyeri/kredi-kartlari/worldpuan-/6705"],
+  ["Worldpuan", "worldpuan-kac-tl.html", "Son kullanma tarihi yok, ertesi yıla devreder", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Worldpuanları", "Worldcard", "https://www.worldcard.com.tr/world-dunyasi/worldpuan/worldpuan-harcama-rehberi"],
   ["chip-para", "chip-para-kac-tl.html", "Süre sınırı olmadan biriktirilebilir", "Kampanya metnindeki kısıtlara bağlı", "Sadece süreli kampanya chip-paraları", "Akbank Axess", "https://www.akbank.com/tr-tr/urunler/sayfalar/axess.aspx"],
-  ["Bankkart Lira", "bankkart-lira-kac-tl.html", "Ertesi yıla aktarılır", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Bankkart Liraları", "Ziraat Bankası SSS", "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/bankkart"],
+  ["Bankkart Lira", "bankkart-lira-kac-tl.html", "Ertesi yıla aktarılır", "Kampanya duyurusundaki tarihte geri alınır", "Sadece son günü 31.12.2026 olan kampanya Bankkart Liraları", "Ziraat Bankası SSS", "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/kart-ozellikleri"],
   ["ParafPara", "parafpara-kac-tl.html", "Resmi kaynakta doğrulayamadık", "Kampanya metnindeki tarihte", "Kampanya metnini ve Paraf uygulamasını kontrol edin", "Paraf", "https://www.paraf.com.tr/"],
 ];
 dosyalar["yil-sonu-puan-silinme.html"] = sayfa({
