@@ -152,4 +152,69 @@ img.alpha_composite(k); d = ImageDraw.Draw(img)
 d.text((SW // 2, 1300), "Link çıkartmasını buraya koy", font=f(R, 40), fill=SOLUK, anchor="mm")
 d.text((SW // 2, 1560), "puanpusula.com.tr", font=f(B, 56), fill=KEHRIBAR, anchor="mm")
 img.convert("RGB").save(CIKTI / "hikaye.png")
+# ---------- Hikâye serisi (4 kare, 1080x1920) ----------
+def ilerleme(d, n, toplam=4):
+    # Instagram'ın kendi çubuğuyla çakışmasın diye üstte değil, altta ince çizgiler
+    gen = (SW - 180 - (toplam - 1) * 12) / toplam
+    for i in range(toplam):
+        x = 90 + i * (gen + 12)
+        d.rounded_rectangle([x, SH - 120, x + gen, SH - 112], radius=4, fill=KEHRIBAR if i <= n else (95, 120, 160))
+
+# Kare 1
+img = zemin(SW, SH); d = ImageDraw.Draw(img)
+img.alpha_composite(ikon(200), (90, 330)); d = ImageDraw.Draw(img)
+d.text((90, 600), "Bir site", font=f(B, 120), fill=BEYAZ)
+d.text((90, 740), "yaptım.", font=f(B, 120), fill=BEYAZ)
+fl = f(B, 70)
+d.text((90, 930), "Puan", font=fl, fill=BEYAZ)
+d.text((90 + d.textlength("Puan", font=fl), 930), "Pusula", font=fl, fill=TURKUAZ)
+yaz(d, (90, 1040), "Günlük hesapların pusulası. Ücretsiz, üyeliksiz.", f(R, 52), SOLUK, 900)
+d.text((90, 1560), "Devamı  →", font=f(B, 50), fill=KEHRIBAR)
+ilerleme(d, 0)
+img.convert("RGB").save(CIKTI / "hikaye-1.png")
+
+# Kare 2
+img = zemin(SW, SH); d = ImageDraw.Draw(img)
+logo(img, 90, 200, 60); d = ImageDraw.Draw(img)
+d.text((90, 360), "Neler var?", font=f(B, 96), fill=BEYAZ)
+y = 520
+for bas, alt, renk in [
+    ("Maaş hesaplama (2026)", "Brütten nete, ay ay.", TURKUAZ),
+    ("Kıdem tazminatı", "2026 güncel tavanla.", KEHRIBAR),
+    ("Kira artışı", "Aralık 2026 oranıyla.", TURKUAZ),
+    ("KDV, yüzde, kredi", "Yazdıkça sonuç çıkar.", KEHRIBAR),
+    ("Kart puanın kaç TL?", "Bonus, MaxiPuan, Worldpuan…", TURKUAZ),
+]:
+    y = madde_kart(img, 90, y, 900, bas, alt, renk)
+ilerleme(ImageDraw.Draw(img), 1)
+img.convert("RGB").save(CIKTI / "hikaye-2.png")
+
+# Kare 3
+img = zemin(SW, SH); d = ImageDraw.Draw(img)
+k = Image.new("RGBA", img.size, (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+_ew = d.textlength("ARALIK UYARISI", font=f(B, 42))
+kd.rounded_rectangle([90, 220, 90 + _ew + 70, 300], radius=40, fill=KEHRIBAR + (255,)); img.alpha_composite(k); d = ImageDraw.Draw(img)
+d.text((125, 230), "ARALIK UYARISI", font=f(B, 42), fill=LACI1)
+y = yaz(d, (90, 360), "Kart puanların 31 Aralık'ta silinecek mi?", f(B, 88), BEYAZ, 900, 1.12)
+y = yaz(d, (90, y + 10), "Hepsi değil:", f(B, 56), TURKUAZ, 900)
+y = madde_kart(img, 90, y + 20, 900, "Risk var: MaxiPuan", "2024'te kazanılanlar 31 Aralık 2026'da silinir.", KEHRIBAR)
+y = madde_kart(img, 90, y, 900, "Risk var: kampanya puanları", "Son günü kampanya metninde yazar.", KEHRIBAR)
+madde_kart(img, 90, y, 900, "Standart puanlar süresiz", "Bonus, Worldpuan, chip-para.")
+ilerleme(ImageDraw.Draw(img), 2)
+img.convert("RGB").save(CIKTI / "hikaye-3.png")
+
+# Kare 4 (link)
+img = zemin(SW, SH); d = ImageDraw.Draw(img)
+img.alpha_composite(ikon(180), (SW // 2 - 90, 330)); d = ImageDraw.Draw(img)
+d.text((SW // 2, 640), "Bir dene,", font=f(B, 96), fill=BEYAZ, anchor="mm")
+d.text((SW // 2, 760), "fikrini yaz", font=f(B, 96), fill=BEYAZ, anchor="mm")
+d.text((SW // 2, 880), "Resmi kaynaklı tablo ve hesaplayıcılar sitede", font=f(R, 42), fill=SOLUK, anchor="mm")
+k = Image.new("RGBA", img.size, (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+kd.rounded_rectangle([90, 1030, 990, 1250], radius=40, outline=(255, 255, 255, 150), width=4)
+img.alpha_composite(k); d = ImageDraw.Draw(img)
+d.text((SW // 2, 1140), "↓  Bağlantı çıkartması  ↓", font=f(R, 40), fill=SOLUK, anchor="mm")
+d.text((SW // 2, 1400), "puanpusula.com.tr", font=f(B, 66), fill=KEHRIBAR, anchor="mm")
+ilerleme(d, 3)
+img.convert("RGB").save(CIKTI / "hikaye-4.png")
+
 print("Görseller:", CIKTI.resolve())
