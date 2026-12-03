@@ -50,7 +50,7 @@ module.exports = [
   },
   {
     dosya: "kidem-tazminati-hesaplama.html", kategori: "Çalışma ve ev",
-    baslik: "Kıdem Tazminatı Hesaplama 2026 – Güncel Tavan 73.729,87 TL | PuanPusula",
+    baslik: "Kıdem Tazminatı Hesaplama 2026 (Güncel Tavan) | PuanPusula",
     h1: "Kıdem tazminatı hesaplama (2026)", kisa: "Çalışma süresi ve brüt maaşa göre kıdem tazminatı.",
     aciklama: "İşe giriş ve çıkış tarihine, son brüt maaşına göre kıdem tazminatını 2026 tavanı (73.729,87 TL) ve damga vergisi kesintisiyle hesapla.",
     lead: "Kıdem tazminatına hak kazanıp kazanmadığın işten ayrılma şekline bağlıdır (en az 1 yıl çalışma gibi şartlar). Bu araç sadece tutarı hesaplar.",

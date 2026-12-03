@@ -97,7 +97,7 @@ ${faqHtml}
 </div></main>
 <footer class="site"><div class="wrap alt-bilgi">
   <div><a class="logo" href="/">Puan<span>Pusula</span></a><p>Günlük hesapların pusulası. Ücretsiz, üyeliksiz hesaplama araçları.</p></div>
-  <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a></nav>
+  <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kvkk-aydinlatma.html">KVKK</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></nav>
   <p class="kucuk-not">© ${new Date().getFullYear()} PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri ${KONTROL} tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
 </div></footer>
 <script src="/assets/programlar.js?v=${SURUM}"></script>
@@ -167,7 +167,7 @@ PROG.forEach((p) => {
   const ornek = p.deger === 1 ? 1000 : 10000;
   dosyalar[p.sayfa] = sayfa({
     dosya: p.sayfa,
-    baslik: `${p.ad} Kaç TL? ${sayi(ornek)} ${p.birim} Kaç TL Eder (2026) | PuanPusula`,
+    baslik: `${sayi(ornek)} ${p.birim} Kaç TL? ${p.ad} Hesaplama | PuanPusula`,
     aciklama: `${p.ad} puanının TL karşılığını hesapla: ${oran(p)}. ${sayi(ornek)} ${p.birim} ${tl(ornek * p.deger)} eder. Silinme kuralı ve kaynak bilgisiyle.`,
     icerik: `
   <h1>${kac(p.ad)} kaç TL?</h1>
@@ -235,7 +235,7 @@ dosyalar["puanlarim.html"] = sayfa({
 /* ---------- Silinme tarihleri ---------- */
 dosyalar["puan-silinme-tarihleri.html"] = sayfa({
   dosya: "puan-silinme-tarihleri.html",
-  baslik: "Kart Puanları Ne Zaman Silinir? MaxiPuan, Bonus, Worldpuan Silinme Tarihleri | PuanPusula",
+  baslik: "Kart Puanları Ne Zaman Silinir? 2026 Rehberi | PuanPusula",
   aciklama: "MaxiPuan, Bonus, Worldpuan, ParafPara ve chip-para puanlarının silinme kuralları. MaxiPuan silinme tarihi hesaplayıcı ile puanlarını kaybetme.",
   icerik: `
   <h1>Kart puanları ne zaman silinir?</h1>
@@ -278,7 +278,7 @@ const progSecenek = (sec) =>
 /* ---------- Kampanya hesaplayıcı ---------- */
 dosyalar["kampanya-hesaplama.html"] = sayfa({
   dosya: "kampanya-hesaplama.html",
-  baslik: "Kredi Kartı Kampanya Hesaplama: Kampanya Gerçekte Yüzde Kaç İndirim? | PuanPusula",
+  baslik: "Kredi Kartı Kampanya Hesaplama: Gerçek İndirim | PuanPusula",
   aciklama: "“3.000 TL harcamana 300 TL Bonus” gibi kart kampanyalarının gerçek indirim oranını, hedefe kalan harcamayı ve en verimli harcama tutarını hesapla.",
   icerik: `
   <h1>Kampanya gerçekte kaç para kazandırıyor?</h1>
@@ -366,7 +366,7 @@ dosyalar["kampanya-hesaplama.html"] = sayfa({
 /* ---------- Puan hatırlatıcı ---------- */
 dosyalar["puan-hatirlatici.html"] = sayfa({
   dosya: "puan-hatirlatici.html",
-  baslik: "Kart Puanı Silinme Hatırlatıcı: Puanların Silinmeden Takvimine Ekle | PuanPusula",
+  baslik: "Kart Puanı Silinme Hatırlatıcı (Takvime Ekle) | PuanPusula",
   aciklama: "Bonus, MaxiPuan, Worldpuan ve diğer kart puanlarının silinme tarihini telefonunun takvimine tek tıkla ekle. Üyelik yok, ücretsiz.",
   icerik: `
   <h1>Puanların silinmesin</h1>
@@ -589,6 +589,52 @@ dosyalar["404.html"] = sayfa({
 });
 
 /* ---------- Gizlilik ---------- */
+dosyalar["kullanim-kosullari.html"] = sayfa({
+  dosya: "kullanim-kosullari.html",
+  baslik: "Kullanım Koşulları ve Sorumluluk Reddi | PuanPusula",
+  aciklama: "PuanPusula kullanım koşulları, sorumluluk reddi, bağımsızlık ve marka hakları açıklaması.",
+  yol: [["Tüm araçlar", "/"], ["Kullanım koşulları", "/kullanim-kosullari.html"]],
+  icerik: `
+  <h1>Kullanım koşulları ve sorumluluk reddi</h1>
+  <p class="lead">Son güncelleme: ${TARIH_TR}</p>
+  <div class="card">
+    <h2>Bilgilendirme amaçlıdır</h2>
+    <p>PuanPusula'daki hesaplamalar, oranlar ve açıklamalar yalnızca genel bilgilendirme amaçlıdır. Yatırım, vergi, hukuk veya finansal danışmanlık niteliği taşımaz. Bordro, sözleşme, kredi, tazminat ve benzeri resmi işlemlerde ilgili kurumun, bankanın veya belgelerin güncel bilgileri esas alınmalıdır.</p>
+    <h2>Doğruluk</h2>
+    <p>Değerleri resmi kaynaklardan derlemeye ve güncel tutmaya özen gösteririz; ancak oranlar ve kampanya koşulları önceden haber verilmeksizin değişebilir. Bilgilerin eksiksiz, hatasız veya güncel olduğu garanti edilmez ve bu bilgilere dayanılarak verilen kararlardan doğabilecek zararlardan PuanPusula sorumlu tutulamaz. Hata fark edersen lütfen <a href="/iletisim.html">bize bildir</a>.</p>
+    <h2>Bağımsızlık ve marka hakları</h2>
+    <p>PuanPusula bağımsız bir platformdur; hiçbir bankanın, kart programının veya kurumun resmi sitesi değildir ve bunlarla bağlantılı değildir. Sitede geçen Bonus, Maximum/MaxiPuan, Worldpuan, Axess/chip-para, Paraf/ParafPara, Bankkart ve benzeri adlar ilgili sahiplerinin markalarıdır ve yalnızca bilgilendirme amacıyla anılır.</p>
+    <h2>Reklam ve satış ortaklığı</h2>
+    <p>Sitede ileride reklam veya satış ortaklığı bağlantıları yer alabilir. Bu tür içerikler açıkça “Reklam” ya da “Sponsorlu” olarak etiketlenir ve hesaplama sonuçlarını etkilemez. Şu anda sitede ücretli yerleşim veya satış ortaklığı bağlantısı bulunmamaktadır.</p>
+    <h2 style="margin-top:16px">Değişiklikler</h2>
+    <p style="margin-bottom:0">Bu koşullar güncellenebilir; güncel metin her zaman bu sayfada yayımlanır.</p>
+  </div>
+`,
+});
+
+dosyalar["kvkk-aydinlatma.html"] = sayfa({
+  dosya: "kvkk-aydinlatma.html",
+  baslik: "KVKK Aydınlatma Metni ve Çerez Bilgisi | PuanPusula",
+  aciklama: "PuanPusula KVKK aydınlatma metni ve çerez kullanımı hakkında bilgi.",
+  yol: [["Tüm araçlar", "/"], ["KVKK aydınlatma metni", "/kvkk-aydinlatma.html"]],
+  icerik: `
+  <h1>KVKK aydınlatma metni ve çerez bilgisi</h1>
+  <p class="lead">Son güncelleme: ${TARIH_TR}</p>
+  <div class="card">
+    <h2>Hangi verileri işliyoruz?</h2>
+    <p>PuanPusula'da üyelik yoktur. Hesaplama araçlarına girdiğin değerler yalnızca tarayıcında işlenir ve sunucularımıza gönderilmez. Bazı araçlar (ör. “Tüm puanlarım”) kolaylık için bu değerleri yalnızca kendi tarayıcının yerel depolamasında saklar; tarayıcı verilerini silerek bunları istediğin zaman kaldırabilirsin.</p>
+    <p>Bize e-posta ile ulaşırsan, e-posta adresin ve mesajın yalnızca talebini yanıtlamak amacıyla, yasal saklama süreleri boyunca işlenir; üçüncü kişilerle paylaşılmaz.</p>
+    <h2>Teknik hizmet sağlayıcılar</h2>
+    <p>Site GitHub Pages üzerinde barındırılır; yazı tipleri Google Fonts üzerinden yüklenir. Bu hizmetler, sayfanın sunulması için teknik olarak IP adresi gibi bağlantı bilgilerini işleyebilir. İlgili hizmetlerin kendi gizlilik politikaları geçerlidir.</p>
+    <h2>Çerezler</h2>
+    <p>PuanPusula şu anda reklam veya takip çerezi kullanmamaktadır. İleride ziyaretçi istatistikleri veya reklam hizmetleri eklenirse, bu metin güncellenecek ve gerekiyorsa açık rızan istenecektir.</p>
+    <h2>Hakların</h2>
+    <p style="margin-bottom:0">6698 sayılı KVKK'nın 11. maddesi kapsamındaki taleplerin için <a href="mailto:${EPOSTA}">${EPOSTA}</a> adresine yazabilirsin.</p>
+  </div>
+  <p class="uyari">Bu metin genel bilgilendirme amaçlı hazırlanmıştır; hukuki uygunluk için bir uzman tarafından incelenmesi önerilir.</p>
+`,
+});
+
 dosyalar["gizlilik.html"] = sayfa({
   dosya: "gizlilik.html",
   baslik: "Gizlilik Politikası | PuanPusula",

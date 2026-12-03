@@ -6,7 +6,7 @@
  *            "yaygin" -> resmi sayfada bulunamadı, kaynakların çoğu bu değeri veriyor
  * Son kontrol tarihi: kontrolTarihi
  */
-window.PP_KONTROL = "27.11.2026";
+window.PP_KONTROL = "03.12.2026";
 window.PROGRAMLAR = [
   {
     id: "bonus",
@@ -65,9 +65,9 @@ window.PROGRAMLAR = [
     banka: "Akbank Axess, Wings ve diğer Akbank kartları",
     deger: 1,
     dogrulama: "resmi",
-    kaynakAd: "Axess",
-    kaynak: "https://www.axess.com.tr/",
-    silinme: "Genel bir chip-para silinme kuralını resmi kaynakta doğrulayamadık. Kampanyayla kazanılan chip-paraların süresi kampanya metninde yazar.",
+    kaynakAd: "Akbank Axess",
+    kaynak: "https://www.akbank.com/tr-tr/urunler/sayfalar/axess.aspx",
+    silinme: "Akbank'a göre kazanılan chip-paralar süre sınırı olmadan biriktirilebilir. Kampanyayla kazanılan chip-paralarda sektör, işlem türü veya süre kısıtı olabilir; kampanya metnini kontrol edin.",
     sayfa: "chip-para-kac-tl.html"
   },
   {
@@ -76,10 +76,10 @@ window.PROGRAMLAR = [
     birim: "Bankkart Lira",
     banka: "Ziraat Bankası Bankkart",
     deger: 1,
-    dogrulama: "yaygin",
-    kaynakAd: "Bankkart",
-    kaynak: "https://www.bankkart.com.tr/",
-    silinme: "Genel bir silinme kuralını resmi kaynakta doğrulayamadık. Kampanyayla kazanılan Bankkart Liraların süresi kampanya metninde yazar.",
+    dogrulama: "resmi",
+    kaynakAd: "Ziraat Bankası Bankkart SSS",
+    kaynak: "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/bankkart",
+    silinme: "Genel bir silinme kuralını resmi kaynakta doğrulayamadık. Ziraat'e göre Bankkart Liralar nakde çevrilemez ve kredi kartı borcundan düşülemez. Kampanyayla kazanılan Bankkart Liraların süresi kampanya metninde yazar.",
     sayfa: "bankkart-lira-kac-tl.html"
   }
 ];
