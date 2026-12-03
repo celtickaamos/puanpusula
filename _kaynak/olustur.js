@@ -529,6 +529,8 @@ const KART_ARACLARI = [
   { dosya: "kampanya-hesaplama.html", h1: "Kart kampanyası hesaplama", kisa: "Kampanya gerçekte yüzde kaç indirim?" },
   { dosya: "yil-sonu-puan-silinme.html", h1: "2026 yıl sonu puan silinme", kisa: "31 Aralık'ta hangi puanlar silinir?" },
   { dosya: "puan-silinme-tarihleri.html", h1: "Puan silinme tarihleri", kisa: "Puanların ne zaman silinir?" },
+  { dosya: "kart-puani-sorgulama.html", h1: "Kart puanı sorgulama", kisa: "Puanım nereden bakılır?" },
+  { dosya: "kart-puani-nakite-cevirme.html", h1: "Puan nakde çevrilir mi?", kisa: "Bankaların açıklamaları ve uyarılar." },
   { dosya: "puan-hatirlatici.html", h1: "Puan silinme hatırlatıcı", kisa: "Silinme tarihini takvimine ekle." },
 ];
 const KATEGORILER = [...new Set(ARACLAR.map((a) => a.kategori))];
@@ -680,7 +682,8 @@ dosyalar["yil-sonu-puan-silinme.html"] = sayfa({
     <h2>31 Aralık 2026'da silinme riski olanlar</h2>
     <ul class="ilke">
       <li><strong>MaxiPuan:</strong> 2024 yılında kampanya dışı harcamalardan kazanılan MaxiPuanlar <strong>31 Aralık 2026</strong>'da silinir. <a href="/puan-silinme-tarihleri.html">MaxiPuan silinme tarihi hesaplayıcı →</a></li>
-      <li><strong>Kampanya puanları (tüm bankalar):</strong> Kampanyayla kazanılan puanların son günü kampanya metninde yazar. Son günü 31 Aralık olanlar ertesi gün geri alınır.</li>
+      <li><strong>Kampanya puanları (tüm bankalar):</strong> Kampanyayla kazanılan puanların son günü kampanya metninde yazar. Son günü 31 Aralık olanlar ertesi gün geri alınır. Örneğin İş Bankası'nın <a href="https://www.isbank.com.tr/kampanyalar/maximumdan-birikimli-market-alisverislerinize-maxipuan-kampanyasi" rel="noopener nofollow">market alışverişi MaxiPuan kampanyasında</a> kazanılan MaxiPuanların son kullanma tarihi 31 Aralık 2026'dır ve kullanılmayanlar 1 Ocak 2027'de geri alınır.</li>
+      <li><strong>Karıştırılmaması gereken:</strong> Bir kampanyanın <em>bitiş</em> tarihi (harcama yapabileceğin son gün) ile kazandığın puanların <em>son kullanma</em> tarihi farklıdır. Haberlerde bu iki tarih zaman zaman karıştırılıyor.</li>
     </ul>
     <div class="paylas"><a class="btn" href="/puan-hatirlatici.html">Silinme tarihini takvimime ekle</a><a class="btn ghost" href="/puanlarim.html">Tüm puanlarımı hesapla</a></div>
   </div>
@@ -723,6 +726,108 @@ dosyalar["yil-sonu-puan-silinme.html"] = sayfa({
     ["MaxiPuanlarım ne zaman silinir?", "Kampanya dışı harcamalardan bir takvim yılında kazanılan MaxiPuanlar, izleyen iki yılın sonunda silinir. 2024'te kazanılanlar 31 Aralık 2026'da silinir."],
     ["Worldpuan yıl sonunda silinir mi?", "Yapı Kredi'ye göre kampanyalar dışında kazanılan Worldpuanların son kullanma tarihi yoktur ve ertesi yıla devreder. Süreli kampanya Worldpuanları ise kampanya duyurusundaki tarihte geri alınır."],
     ["Kampanya puanlarımın son tarihini nereden öğrenirim?", "Bankanın mobil uygulamasındaki puan detayından ve katıldığın kampanyanın metninden öğrenebilirsin."],
+  ],
+});
+
+/* ---------- Kart puanı sorgulama rehberi ---------- */
+const SORGU = [
+  ["Bonus", "Garanti BBVA", "Garanti BBVA'ya göre biriken Bonus, bonus.com.tr dahil bankanın kanallarından öğrenilebilir.", "Garanti BBVA mobil uygulaması ve internet şubesi", "https://www.garantibbva.com.tr/sikca-sorulan-sorular/kredi-kartlari", "bonus-nerede-kullanilir.html"],
+  ["MaxiPuan", "İş Bankası", "Maximum'un SSS sayfası bakiye için ayrı bir kanal adı vermiyor.", "İşCep / Maximum uygulaması, internet şubesi, kart ekstresi", "https://www.maximum.com.tr/sikca-sorulan-sorular", "maxipuan-nerede-kullanilir.html"],
+  ["Worldpuan", "Yapı Kredi ve World ortakları", "Worldcard, Worldpuan geçen üye işyerlerinin World Mobil'deki harita ikonundan bulunabileceğini belirtiyor.", "World Mobil / Yapı Kredi Mobil; VakıfBank gibi World ortağı bankalarda o bankanın kendi uygulaması", "https://www.worldcard.com.tr/world-dunyasi/worldpuan/worldpuan-harcama-rehberi", "worldpuan-nerede-kullanilir.html"],
+  ["chip-para", "Akbank", "Akbank, kampanyalar ve güncel bilgiler için Juzdan uygulamasını ve axess.com.tr'yi gösteriyor.", "Juzdan, Akbank Mobil, kart ekstresi", "https://www.akbank.com/tr-tr/urunler/sayfalar/axess.aspx", "chip-para-nerede-kullanilir.html"],
+  ["Bankkart Lira", "Ziraat Bankası", "Ziraat'e göre Bankkart Lira bilgileri Bankkart Mobil, İnternet Şube, 0850 258 00 00 ve şubelerden; silinme tarihi belirlenen Liralar ise ATM ve İnternet Şube'deki Bankkart Lira sorgulama menülerinden öğrenilebilir.", "Bankkart Mobil, Ziraat Mobil, ATM", "https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/kart-ozellikleri", "bankkart-lira-nerede-kullanilir.html"],
+  ["ParafPara", "Halkbank", "Halkbank'ın sayfalarında ayrı bir sorgulama yöntemi bulamadık.", "Paraf / Halkbank mobil uygulaması, internet şubesi, kart ekstresi", "https://www.halkbank.com.tr/tr/bireysel/kartlar/kredi-kartlari", "parafpara-nerede-kullanilir.html"],
+];
+dosyalar["kart-puani-sorgulama.html"] = sayfa({
+  dosya: "kart-puani-sorgulama.html",
+  baslik: "Kredi Kartı Puanı Sorgulama: Puanım Nereden Bakılır? | PuanPusula",
+  aciklama: "Bonus, MaxiPuan, Worldpuan, chip-para, Bankkart Lira ve ParafPara bakiyeni nereden öğrenirsin? Bankaların resmi kanallarıyla puan sorgulama rehberi.",
+  yol: [["Tüm araçlar", "/"], ["Kart puanları", "/#kart"], ["Kart puanı sorgulama", "/kart-puani-sorgulama.html"]],
+  icerik: `
+  <h1>Kart puanı nasıl sorgulanır?</h1>
+  <p class="lead">Puan bakiyeni ve son kullanma tarihini en doğru şekilde <strong>bankanın kendi kanallarından</strong> öğrenirsin. Aşağıda her program için bankanın açıkladığı yöntemi ve genel yolları bulabilirsin.</p>
+  <p class="guncel"><span class="kat-etiket" data-k="kart">★ Kart puanları</span> Son kontrol: ${TARIH_TR} · Kart numarası veya şifre istemeyiz</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Her bankada işe yarayan 3 yol</h2>
+    <ol class="ilke" style="margin:0">
+      <li><strong>Mobil uygulama:</strong> Kartının detayında “puan”, “ödül” veya program adı (Bonus, MaxiPuan…) bölümüne bak. Kampanya puanlarının son kullanma tarihi çoğu zaman burada görünür.</li>
+      <li><strong>İnternet şubesi:</strong> Kredi kartı menüsünde puan / ödül bilgisi bulunur.</li>
+      <li><strong>Müşteri hizmetleri:</strong> Uygulamada göremediğin bilgiyi bankanın çağrı merkezinden sorabilirsin.</li>
+    </ol>
+  </div>
+
+  <h2>Programlara göre sorgulama</h2>
+  <div class="card tablo-kaydir">
+    <table class="liste"><thead><tr><th>Program</th><th>Bankanın açıklaması</th><th>Genel yol</th></tr></thead><tbody>
+    ${SORGU.map(([ad, b, resmi, genel, k, r]) => `<tr><td><a href="/${r}"><strong>${kac(ad)}</strong></a><br><small>${kac(b)}</small></td><td>${kac(resmi)} <a href="${k}" rel="noopener nofollow">Kaynak</a></td><td>${kac(genel)}</td></tr>`).join("")}
+    </tbody></table>
+  </div>
+  <p class="uyari">“Genel yol” sütunu bankaların yaygın dijital kanallarıdır; menü adları uygulama güncellemeleriyle değişebilir. Kesin bilgi için bankanın uygulamasını esas al.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Puanını öğrendin, şimdi ne yapmalısın?</h2>
+    <ul class="ilke" style="margin:0">
+      <li>Bütün kartlarındaki puanların toplam TL değerini <a href="/puanlarim.html">Tüm puanlarım</a> ile gör.</li>
+      <li>Son kullanma tarihi olan puanları <a href="/puan-hatirlatici.html">takvimine hatırlatma olarak ekle</a>.</li>
+      <li>Yıl sonunda hangi puanların risk altında olduğunu <a href="/yil-sonu-puan-silinme.html">yıl sonu rehberinde</a> kontrol et.</li>
+    </ul>
+  </div>
+  <p class="uyari"><strong>Güvenlik:</strong> Puan sorgulamak için kart numaranı, şifreni veya SMS kodunu hiçbir siteye girme. Bu bilgileri yalnızca bankanın kendi uygulamasında kullan.</p>
+`,
+  faq: [
+    ["Kredi kartı puanımı nasıl öğrenebilirim?", "Bankanın mobil uygulamasında, internet şubesinde veya müşteri hizmetlerinden öğrenebilirsin. Kampanya puanlarının son kullanma tarihi de genellikle uygulamadaki puan detayında görünür."],
+    ["Bankkart Lira nasıl sorgulanır?", "Ziraat'e göre Bankkart Mobil, İnternet Şube, 0850 258 00 00 ve şubelerden; silinme tarihi belirlenen Bankkart Liraları ATM ve İnternet Şube'deki Bankkart Lira sorgulama menülerinden öğrenebilirsin."],
+    ["Puanımı öğrenmek için bir siteye kart bilgimi girmeli miyim?", "Hayır. Puan bilgisi için kart numarası, şifre veya SMS kodu isteyen üçüncü taraf sitelere bilgi verme; yalnızca bankanın kendi kanallarını kullan."],
+  ],
+});
+
+/* ---------- Kart puanı nakite çevirme ---------- */
+dosyalar["kart-puani-nakite-cevirme.html"] = sayfa({
+  dosya: "kart-puani-nakite-cevirme.html",
+  baslik: "Kredi Kartı Puanı Nakde Çevrilir mi? | PuanPusula",
+  aciklama: "Bonus, MaxiPuan, Worldpuan, chip-para ve Bankkart Lira nakde çevrilebilir mi, kart borcundan düşülür mü? Bankaların açıklamaları ve riskli yöntemlere karşı uyarılar.",
+  yol: [["Tüm araçlar", "/"], ["Kart puanları", "/#kart"], ["Puan nakde çevrilir mi?", "/kart-puani-nakite-cevirme.html"]],
+  icerik: `
+  <h1>Kredi kartı puanı nakde çevrilir mi?</h1>
+  <p class="lead">Kısa cevap: <strong>Genel olarak hayır.</strong> Kart puanları bankanın anlaşmalı üye işyerlerinde alışverişte para yerine kullanılmak için verilir. Bankaların açıklamalarında puanı nakde çevirme seçeneği yer almıyor; Ziraat bunu açıkça yasaklıyor.</p>
+  <p class="guncel"><span class="kat-etiket" data-k="kart">★ Kart puanları</span> Son kontrol: ${TARIH_TR}</p>
+
+  <h2>Bankalar ne diyor?</h2>
+  <div class="card tablo-kaydir">
+    <table class="liste"><thead><tr><th>Program</th><th>Resmi açıklama</th></tr></thead><tbody>
+      <tr><td><a href="/bankkart-lira-nerede-kullanilir.html">Bankkart Lira</a></td><td>Ziraat: “Kartınızda biriken Bankkart Lira'lar nakde çevrilemez ve kredi kartı borcundan düşülemez.” <a href="https://www.ziraatbank.com.tr/tr/sss/kart-ve-uye-isyeri/kart-ozellikleri" rel="noopener nofollow">Kaynak</a></td></tr>
+      <tr><td><a href="/maxipuan-nerede-kullanilir.html">MaxiPuan</a></td><td>Maximum: MaxiPuanlar Maximum üye işyerlerindeki alışverişlerde para yerine kullanılır. Nakde çevirme seçeneği belirtilmiyor. <a href="https://www.maximum.com.tr/sikca-sorulan-sorular" rel="noopener nofollow">Kaynak</a></td></tr>
+      <tr><td><a href="/worldpuan-nerede-kullanilir.html">Worldpuan</a></td><td>Worldcard: Worldpuan World üye işyerlerinde para yerine geçer. Nakde çevirme seçeneği belirtilmiyor. <a href="https://www.worldcard.com.tr/world-dunyasi/worldpuan/worldpuan-harcama-rehberi" rel="noopener nofollow">Kaynak</a></td></tr>
+      <tr><td><a href="/chip-para-nerede-kullanilir.html">chip-para</a></td><td>Akbank: chip-paralar Axess üye iş yerlerindeki alışverişlerde kullanılır. Nakde çevirme seçeneği belirtilmiyor. <a href="https://www.akbank.com/tr-tr/urunler/sayfalar/axess.aspx" rel="noopener nofollow">Kaynak</a></td></tr>
+      <tr><td><a href="/bonus-nerede-kullanilir.html">Bonus</a>, <a href="/parafpara-nerede-kullanilir.html">ParafPara</a></td><td>Üye işyerlerinde alışverişte kullanılır. Puanla kart borcu ödeme gibi seçenekler bankadan bankaya değişebilir; bankana sor.</td></tr>
+    </tbody></table>
+  </div>
+
+  <h2>Dikkat: “Kartı nakde çevirme” hizmetleri</h2>
+  <div class="card vurgu-kart">
+    <p style="margin-top:0">İnternette “kredi kartı nakite çevirme” diye sunulan hizmetler genellikle puanı değil, <strong>kartının limitini</strong> nakde çevirmeyi teklif eder. Bu yöntemler yüksek komisyon, borçlanma ve dolandırıcılık riski taşır; bazıları yasal sorunlara yol açabilir.</p>
+    <ul class="ilke" style="margin-bottom:0">
+      <li>Kart numaranı, son kullanma tarihini, güvenlik kodunu veya SMS şifreni kimseyle paylaşma.</li>
+      <li>Puanını “satın alacağını” söyleyen kişi ve sitelere itibar etme.</li>
+      <li>Nakit ihtiyacın varsa yalnızca bankanın kendi resmi ürünlerini değerlendir.</li>
+    </ul>
+  </div>
+
+  <h2>Puanını en verimli nasıl kullanırsın?</h2>
+  <div class="card">
+    <ul class="ilke" style="margin:0">
+      <li>Zaten yapacağın market, akaryakıt gibi harcamalarda puanla öde; nakde çevirmeye çalışmaktan daha kârlıdır.</li>
+      <li>Puanlarının toplam değerini <a href="/puanlarim.html">Tüm puanlarım</a> ile gör, <a href="/kart-puani-sorgulama.html">nasıl sorgulanacağını</a> öğren.</li>
+      <li>Silinecek puanları kaçırmamak için <a href="/puan-hatirlatici.html">hatırlatma kur</a>.</li>
+    </ul>
+  </div>
+  <p class="uyari">Haberlerde, kullanılamayan para puanların banka hesabına ödenmesine ilişkin bir Kamu Denetçiliği Kurumu değerlendirmesi yer aldı (<a href="https://www.turkiyegazetesi.com.tr/ekonomi/kdkdan-para-puan-tavsiyesi-banka-hesabina-odenebilir-1003225" rel="noopener nofollow">Türkiye Gazetesi</a>). Bu bir tavsiye kararıdır ve tek tek durumlar için bankana veya tüketici hakem heyetine başvurman gerekir. Bu sayfa hukuki danışmanlık değildir.</p>
+`,
+  faq: [
+    ["Kredi kartı puanları nakde çevrilir mi?", "Genel olarak hayır. Bankaların açıklamalarında puanlar üye işyerlerinde alışverişte kullanılır; Ziraat Bankkart Liraların nakde çevrilemeyeceğini ve kart borcundan düşülemeyeceğini açıkça belirtir."],
+    ["Bankkart Lira ile kredi kartı borcu ödenir mi?", "Hayır. Ziraat'e göre Bankkart Liralar nakde çevrilemez ve kredi kartı borcundan düşülemez."],
+    ["Kartımdaki limiti nakde çeviren siteler güvenilir mi?", "Bu hizmetler yüksek komisyon, borçlanma ve dolandırıcılık riski taşır. Kart bilgilerini ve SMS kodlarını kimseyle paylaşma."],
   ],
 });
 
