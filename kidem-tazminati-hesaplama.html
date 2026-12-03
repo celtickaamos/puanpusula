@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kıdem Tazminatı Hesaplama 2026 – Güncel Tavan 73.729,87 TL | PuanPusula</title>
+<meta name="description" content="İşe giriş ve çıkış tarihine, son brüt maaşına göre kıdem tazminatını 2026 tavanı (73.729,87 TL) ve damga vergisi kesintisiyle hesapla.">
+<link rel="canonical" href="https://puanpusula.com.tr/kidem-tazminati-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kıdem tazminatı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Her tam çalışma yılı için 30 günlük brüt ücret ödenir; artan süre için orantılı hesaplanır. Ücret, kıdem tazminatı tavanını aşamaz. Tutardan yalnızca damga vergisi (%0,759) kesilir."}},{"@type":"Question","name":"2026 kıdem tazminatı tavanı ne kadar?","acceptedAnswer":{"@type":"Answer","text":"1 Temmuz – 31 Aralık 2026 dönemi için 73.729,87 TL'dir."}},{"@type":"Question","name":"Hangi ücret esas alınır?","acceptedAnswer":{"@type":"Answer","text":"Son brüt ücrete düzenli verilen yemek, yol gibi yardımlar eklenerek bulunan ücret esas alınır. Bu yardımları brüt ücrete ekleyerek girebilirsin."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="maas-hesaplama.html">Maaş</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Kıdem tazminatı hesaplama (2026)</h1>
+  <p class="lead">Kıdem tazminatına hak kazanıp kazanmadığın işten ayrılma şekline bağlıdır (en az 1 yıl çalışma gibi şartlar). Bu araç sadece tutarı hesaplar.</p>
+  <div id="arac"></div>
+  <h2>Benzer araçlar</h2><div class="grid-kart"><a class="card" href="maas-hesaplama.html"><strong>Brütten nete maaş hesaplama (2026)</strong><span>Brüt maaşın aylara göre net karşılığı, 2026 vergi dilimleriyle.</span></a><a class="card" href="kira-artis-hesaplama.html"><strong>Kira artışı hesaplama</strong><span>Yasal üst sınırla yeni kira tutarı.</span></a></div>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>Kıdem tazminatı nasıl hesaplanır?</summary><p>Her tam çalışma yılı için 30 günlük brüt ücret ödenir; artan süre için orantılı hesaplanır. Ücret, kıdem tazminatı tavanını aşamaz. Tutardan yalnızca damga vergisi (%0,759) kesilir.</p></details><details><summary>2026 kıdem tazminatı tavanı ne kadar?</summary><p>1 Temmuz – 31 Aralık 2026 dönemi için 73.729,87 TL'dir.</p></details><details><summary>Hangi ücret esas alınır?</summary><p>Son brüt ücrete düzenli verilen yemek, yol gibi yardımlar eklenerek bulunan ücret esas alınır. Bu yardımları brüt ücrete ekleyerek girebilirsin.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"a","label":"İşe giriş tarihi","tip":"date"},{"id":"c","label":"İşten çıkış tarihi","tip":"date","bugun":true},{"id":"m","label":"Son aylık brüt ücret (TL)","ph":"örn. 60.000"}],hesap:function (g) {
+          var a = g.d("a"), c = g.d("c"), m = g.n("m"); if (!a || !c || !m || c <= a) return null;
+          var TAVAN = 73729.87, gun = Math.round((c - a) / 864e5), esas = Math.min(m, TAVAN), brut = esas * gun / 365, dv = brut * 0.00759;
+          var y = Math.floor(gun / 365), not = [];
+          if (gun < 365) not.push("1 yıldan kısa çalışmada genellikle kıdem tazminatı hakkı doğmaz");
+          if (c < new Date(2026, 6, 1) || c > new Date(2026, 11, 31)) not.push("Tavan 1 Temmuz – 31 Aralık 2026 çıkışları için geçerlidir");
+          return [["Net kıdem tazminatı", PP.tl(brut - dv), not.join(". ")], ["Brüt tutar", PP.tl(brut)], ["Damga vergisi", PP.tl(dv)],
+            ["Hesaba esas ücret", PP.tl(esas), m > TAVAN ? "Tavan uygulandı" : y + " yıl " + (gun - y * 365) + " gün çalışma"]];
+        }}]);</script>
+</body>
+</html>

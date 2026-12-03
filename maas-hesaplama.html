@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brütten Nete Maaş Hesaplama 2026 – Asgari Ücret İstisnalı | PuanPusula</title>
+<meta name="description" content="2026 gelir vergisi dilimleri ve asgari ücret istisnasıyla brüt maaşından net maaşını ay ay hesapla. Netten brüte hesaplama da var.">
+<link rel="canonical" href="https://puanpusula.com.tr/maas-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2026'da asgari ücret ne kadar?","acceptedAnswer":{"@type":"Answer","text":"2026 asgari ücreti brüt 33.030 TL, net 28.075,50 TL'dir. Asgari ücrete karşılık gelen kısım gelir vergisi ve damga vergisinden istisnadır."}},{"@type":"Question","name":"Net maaş neden yıl içinde düşüyor?","acceptedAnswer":{"@type":"Answer","text":"Gelir vergisi yıl başından itibaren birikimli matraha uygulanır. Birikim 190.000 TL'yi geçince oran %15'ten %20'ye, 400.000 TL'yi geçince %27'ye çıkar; bu yüzden aynı brütte net maaş azalabilir."}},{"@type":"Question","name":"Hesaplamada neler dahil değil?","acceptedAnswer":{"@type":"Answer","text":"SGK prim tavanı, engellilik indirimi, özel sigorta ve bireysel emeklilik kesintileri dahil değildir. Kesin tutar için bordronuza bakın."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="maas-hesaplama.html" aria-current="page">Maaş</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Brütten nete maaş hesaplama (2026)</h1>
+  <p class="lead">2026 değerleriyle: SGK %14, işsizlik %1, damga vergisi %0,759, asgari ücret istisnası dahil. Yıl içinde vergi dilimi yükseldikçe net maaş düşebilir.</p>
+  <div id="arac"></div>
+  <h2>Benzer araçlar</h2><div class="grid-kart"><a class="card" href="kidem-tazminati-hesaplama.html"><strong>Kıdem tazminatı hesaplama (2026)</strong><span>Çalışma süresi ve brüt maaşa göre kıdem tazminatı.</span></a><a class="card" href="kira-artis-hesaplama.html"><strong>Kira artışı hesaplama</strong><span>Yasal üst sınırla yeni kira tutarı.</span></a></div>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>2026'da asgari ücret ne kadar?</summary><p>2026 asgari ücreti brüt 33.030 TL, net 28.075,50 TL'dir. Asgari ücrete karşılık gelen kısım gelir vergisi ve damga vergisinden istisnadır.</p></details><details><summary>Net maaş neden yıl içinde düşüyor?</summary><p>Gelir vergisi yıl başından itibaren birikimli matraha uygulanır. Birikim 190.000 TL'yi geçince oran %15'ten %20'ye, 400.000 TL'yi geçince %27'ye çıkar; bu yüzden aynı brütte net maaş azalabilir.</p></details><details><summary>Hesaplamada neler dahil değil?</summary><p>SGK prim tavanı, engellilik indirimi, özel sigorta ve bireysel emeklilik kesintileri dahil değildir. Kesin tutar için bordronuza bakın.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"Brütten nete",alanlar:[{"id":"b","label":"Aylık brüt maaş (TL)","ph":"örn. 60.000"}],hesap:function (g) {
+          var B = g.n("b"); if (!B) return null;
+          function vergi(m) { var d = [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]], v = 0, alt = 0;
+            for (var i = 0; i < d.length; i++) { if (m > alt) { v += (Math.min(m, d[i][0]) - alt) * d[i][1]; } alt = d[i][0]; } return v; }
+          var ASG = 33030, am = ASG * 0.85, K = 0, top = 0, ilk = 0, son = 0;
+          for (var ay = 1; ay <= 12; ay++) {
+            var mat = B * 0.85, gv = vergi(K + mat) - vergi(K), ist = vergi(am * ay) - vergi(am * (ay - 1));
+            var dv = Math.max(0, B * 0.00759 - ASG * 0.00759), net = mat - Math.max(0, gv - ist) - dv;
+            K += mat; top += net; if (ay === 1) ilk = net; if (ay === 12) son = net;
+          }
+          return [["Ocak net", PP.tl(ilk)], ["Aralık net", PP.tl(son), ilk - son > 1 ? "Vergi dilimi yükseldiği için" : "Yıl boyunca aynı"], ["Yıllık toplam net", PP.tl(top)], ["Aylık ortalama net", PP.tl(top / 12)]];
+        }},{baslik:"Netten brüte (Ocak ayı)",alanlar:[{"id":"n","label":"İstediğin aylık net maaş (TL)","ph":"örn. 45.000"}],hesap:function (g) {
+          var N = g.n("n"); if (!N || N < 28075.5) return N ? [["Uyarı", "Asgari ücretin altında", "2026 asgari net: 28.075,50 TL"]] : null;
+          function vergi(m) { var d = [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]], v = 0, alt = 0;
+            for (var i = 0; i < d.length; i++) { if (m > alt) { v += (Math.min(m, d[i][0]) - alt) * d[i][1]; } alt = d[i][0]; } return v; }
+          var ASG = 33030, am = ASG * 0.85;
+          function net1(B) { var mat = B * 0.85; return mat - Math.max(0, vergi(mat) - vergi(am)) - Math.max(0, (B - ASG) * 0.00759); }
+          var lo = N, hi = N * 2; for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (net1(mid) < N) lo = mid; else hi = mid; }
+          return [["Gereken brüt", PP.tl(hi)], ["Kontrol (net)", PP.tl(net1(hi))]];
+        }}]);</script>
+</body>
+</html>
