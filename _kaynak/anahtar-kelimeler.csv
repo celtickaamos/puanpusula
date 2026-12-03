@@ -1,0 +1,51 @@
+grup;anahtar_kelime;niyet;talep_kaniti;mevsim;rakip_turu;hedef_sayfa;oncelik;durum
+Nerede kullanılır;chip para nerede kullanılır;bilgi;otomatik tamamlama + Trends (en yüksek ilgi);Aralık zirvesi;rehber siteleri;/chip-para-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;chip para nerede geçer akbank;bilgi;otomatik tamamlama;Aralık;rehber siteleri;/chip-para-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;chip para nerede geçiyor online;bilgi;otomatik tamamlama;-;rehber siteleri;/chip-para-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;maxipuan nerede kullanılır;bilgi;otomatik tamamlama + Trends;Aralık;rehber siteleri;/maxipuan-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;maxipuan nerede kullanılır 2026;bilgi;otomatik tamamlama;Aralık;rehber siteleri;/maxipuan-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;maximum puan geçen yerler;bilgi/liste;otomatik tamamlama;-;rehber siteleri (doğrulanmamış listeler);/maxipuan-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;bonus puan nerede kullanılır;bilgi;otomatik tamamlama + Trends;-;rehber siteleri;/bonus-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;bonus nerede geçer;bilgi;otomatik tamamlama;-;rehber siteleri;/bonus-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;worldpuan nerede kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/worldpuan-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;world puan geçen yerler;bilgi/liste;otomatik tamamlama;-;rehber siteleri;/worldpuan-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;vakıfbank worldpuan nerede kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/worldpuan-nerede-kullanilir.html;Orta;bölüm eklenmeli
+Nerede kullanılır;parafpara geçen yerler;bilgi/liste;otomatik tamamlama;-;rehber siteleri;/parafpara-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;parafpara üye işyerleri;bilgi;otomatik tamamlama;-;Halkbank;/parafpara-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;bankkart lira nerede geçerli;bilgi;otomatik tamamlama;-;rehber siteleri;/bankkart-lira-nerede-kullanilir.html;Yüksek;var
+Nerede kullanılır;bankkart lira anlaşmalı yerler;bilgi/liste;otomatik tamamlama;-;rehber siteleri;/bankkart-lira-nerede-kullanilir.html;Orta;var
+Nerede kullanılır;puan geçen yerler;bilgi/liste;otomatik tamamlama;-;rehber siteleri;yeni: /puan-gecen-yerler.html (neden tek liste yok + nasıl kontrol edilir);Orta;yeni
+Nerede kullanılır;puan geçen internet siteleri;bilgi/liste;otomatik tamamlama;Kasım-Aralık;rehber siteleri;yeni: /puan-gecen-yerler.html;Orta;yeni
+Sorgulama;kredi kartı puan sorgulama;işlem;otomatik tamamlama;-;bankalar + rehberler;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;kredi kartı puanımı nasıl öğrenebilirim;bilgi;otomatik tamamlama;-;bankalar + rehberler;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;chip para nereden bakılır;bilgi;otomatik tamamlama;-;rehber siteleri;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;maxipuan nereden bakılır;bilgi;otomatik tamamlama;-;rehber siteleri;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;yapı kredi worldpuan nereden bakılır;bilgi;otomatik tamamlama;-;rehber siteleri;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;bankkart lira sorgulama;işlem;otomatik tamamlama;-;Ziraat;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Sorgulama;bonus nereden bakılır;bilgi;otomatik tamamlama;-;Garanti;yeni: /kart-puani-sorgulama.html;Yüksek;yeni
+Nasıl kullanılır;chip para nasıl kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/chip-para-nerede-kullanilir.html;Orta;var
+Nasıl kullanılır;maxipuan nasıl kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/maxipuan-nerede-kullanilir.html;Orta;var
+Nasıl kullanılır;parafpara internette nasıl kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/parafpara-nerede-kullanilir.html;Orta;var
+Nasıl kullanılır;worldpuan nasıl kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;/worldpuan-nerede-kullanilir.html;Orta;var
+Nedir/değer;chip para nedir;bilgi;otomatik tamamlama;-;rehber siteleri;/chip-para-kac-tl.html;Orta;var (SSS eklenebilir)
+Nedir/değer;maxipuan nedir;bilgi;otomatik tamamlama;-;rehber siteleri;/maxipuan-kac-tl.html;Orta;var
+Nedir/değer;worldpuan nedir;bilgi;otomatik tamamlama;-;rehber siteleri;/worldpuan-kac-tl.html;Orta;var
+Nedir/değer;parafpara nedir;bilgi;otomatik tamamlama;-;rehber siteleri;/parafpara-kac-tl.html;Orta;var
+Nedir/değer;bankkart lira nedir;bilgi;otomatik tamamlama;-;rehber siteleri;/bankkart-lira-kac-tl.html;Orta;var
+Silinme;kredi kartlarındaki puanlar silinecek mi;bilgi;otomatik tamamlama + haber yoğunluğu;Kasım-Aralık zirvesi;haber siteleri;/yil-sonu-puan-silinme.html;Yüksek;var
+Silinme;maxipuan ne zaman silinir;bilgi;Trends (Aralık zirvesi);Aralık;haber + rehber;/yil-sonu-puan-silinme.html;Yüksek;var
+Silinme;parafpara kullanım süresi;bilgi;otomatik tamamlama;Aralık;şikayet siteleri;/parafpara-nerede-kullanilir.html;Orta;resmi kural doğrulanamadı
+Nakit/borç;kredi kartı puanını nakite çevirme;bilgi;otomatik tamamlama;-;rehber + riskli kripto siteleri;yeni: /kart-puani-nakite-cevirme.html;Yüksek;yeni (resmi kurallarla, riskli yöntem uyarısı)
+Nakit/borç;bankkart lira ile kredi kartı borcu ödeme;bilgi;otomatik tamamlama;-;rehber siteleri;/bankkart-lira-nerede-kullanilir.html;Yüksek;var (Ziraat: düşülemez)
+Mil;mil puan kaç tl;bilgi/hesap;otomatik tamamlama;Yaz tatili öncesi;rehber siteleri;yeni araç: /mil-degeri-hesaplama.html (bilet fiyatı ÷ mil);Orta;yeni
+Mil;mil puan hesaplama;hesap;otomatik tamamlama;-;rehber siteleri;yeni araç: /mil-degeri-hesaplama.html;Orta;yeni
+Mil;mil puan ile uçak bileti alma;bilgi;otomatik tamamlama;Yaz;havayolu + rehber;sonraki faz;Düşük;-
+Mil;maximiles bilet alma;bilgi;otomatik tamamlama;-;İş Bankası;sonraki faz;Düşük;-
+Mil;shop&fly mil kullanımı;bilgi;otomatik tamamlama;-;Garanti;sonraki faz;Düşük;-
+ParaPuan;parapuan nedir;bilgi;otomatik tamamlama;-;rehber siteleri;resmi kaynak bulunursa yeni rehber;Orta;doğrulama bekliyor
+ParaPuan;parapuan nerede kullanılır;bilgi;otomatik tamamlama;-;rehber siteleri;resmi kaynak bulunursa yeni rehber;Orta;doğrulama bekliyor
+ParaPuan;parapuan hangi banka;bilgi;otomatik tamamlama;-;rehber siteleri;resmi kaynak bulunursa yeni rehber;Düşük;doğrulama bekliyor
+Kampanya;kredi kartı puan kampanyaları;ticari/bilgi;otomatik tamamlama;-;Paraz, kampanyatakibi, bankalar;/kampanya-hesaplama.html;Düşük;rekabet çok yüksek
+Kampanya;kredi kartı kampanyaları;ticari;otomatik tamamlama;Kasım (indirim günleri);bankalar + agregatörler;girmiyoruz (veri tabanı yok);Düşük;-
+Hassas;kredi kartı puanları caiz mi diyanet;bilgi;otomatik tamamlama (çok varyant);-;dini siteler;yalnızca Diyanet'in resmi metni doğrulanırsa;Düşük;riskli konu
+Hassas;chip para caiz mi;bilgi;otomatik tamamlama;-;dini siteler;yalnızca resmi kaynakla;Düşük;riskli konu
