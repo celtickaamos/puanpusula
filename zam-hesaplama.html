@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zam Hesaplama – Maaş Zammı ve Zam Oranı | PuanPusula</title>
+<meta name="description" content="Maaşına ya da fiyata yapılan zammı hesapla: zamlı tutar, zam farkı ve iki tutar arasındaki zam oranı.">
+<link rel="canonical" href="https://puanpusula.com.tr/zam-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Zam oranı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"(Yeni tutar − Eski tutar) ÷ Eski tutar × 100."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Zam hesaplama</h1>
+  <p class="lead">Zamlı tutarı ya da aldığın zammın yüzde kaç olduğunu hesapla.</p>
+  <div id="arac"></div>
+  <h2>Benzer araçlar</h2><div class="grid-kart"><a class="card" href="kredi-hesaplama.html"><strong>Kredi taksit hesaplama</strong><span>Aylık taksit, toplam ödeme ve toplam faiz.</span></a><a class="card" href="faiz-hesaplama.html"><strong>Bileşik faiz hesaplama</strong><span>Birikimin yıllar içinde ne kadar olur?</span></a><a class="card" href="yakit-hesaplama.html"><strong>Yakıt ve yol masrafı hesaplama</strong><span>Yolculuğun yakıt maliyeti ve kişi başı payı.</span></a></div>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>Zam oranı nasıl hesaplanır?</summary><p>(Yeni tutar − Eski tutar) ÷ Eski tutar × 100.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"Zamlı tutar",alanlar:[{"id":"t","label":"Mevcut tutar (TL)","ph":"örn. 30.000"},{"id":"p","label":"Zam oranı (%)","ph":"örn. 25"}],hesap:function (g) { if (g.bos("t") || g.bos("p")) return null; var z = g.n("t") * g.n("p") / 100;
+          return [["Yeni tutar", PP.tl(g.n("t") + z)], ["Zam farkı", PP.tl(z)]]; }},{baslik:"Aldığım zam yüzde kaç?",alanlar:[{"id":"e","label":"Eski tutar (TL)","ph":"örn. 30.000"},{"id":"y","label":"Yeni tutar (TL)","ph":"örn. 37.500"}],hesap:function (g) { if (!g.n("e") || g.bos("y")) return null;
+          return [["Zam oranı", "%" + PP.say((g.n("y") - g.n("e")) / g.n("e") * 100, 1)], ["Fark", PP.tl(g.n("y") - g.n("e"))]]; }}]);</script>
+</body>
+</html>

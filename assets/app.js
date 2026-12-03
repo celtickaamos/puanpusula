@@ -47,5 +47,59 @@
     guncelle();
   };
 
+  PP.say = function (x, b) {
+    return x.toLocaleString("tr-TR", { maximumFractionDigits: b == null ? 2 : b });
+  };
+  PP.tarihYaz = function (d) {
+    return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" });
+  };
+
+  /* Genel hesaplayıcı: bloklar = [{baslik, alanlar:[{id,label,tip,ph,opts,deger}], hesap(g)}] */
+  PP.arac = function (kap, bloklar) {
+    bloklar.forEach(function (b, i) {
+      var pre = "b" + i + "_";
+      var html = '<section class="card">' + (b.baslik ? "<h2>" + b.baslik + "</h2>" : "") + '<div class="row">';
+      b.alanlar.forEach(function (a) {
+        var id = pre + a.id, inp;
+        if (a.tip === "select") {
+          inp = '<select id="' + id + '">' + a.opts.map(function (o) {
+            return '<option value="' + o[0] + '"' + (o[0] == a.deger ? " selected" : "") + ">" + o[1] + "</option>";
+          }).join("") + "</select>";
+        } else if (a.tip === "date") {
+          inp = '<input id="' + id + '" type="date">';
+        } else if (a.tip === "metin") {
+          inp = '<textarea id="' + id + '" rows="3" placeholder="' + (a.ph || "") + '" style="padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit"></textarea>';
+        } else {
+          inp = '<input id="' + id + '" inputmode="decimal" autocomplete="off" placeholder="' + (a.ph || "") + '">';
+        }
+        html += '<div class="field"' + (a.tip === "metin" ? ' style="grid-column:1/-1"' : "") + '><label for="' + id + '">' + a.label + "</label>" + inp + "</div>";
+      });
+      html += '</div><div class="sonuc" aria-live="polite"></div></section>';
+      var el = document.createElement("div");
+      el.innerHTML = html;
+      var card = el.firstChild;
+      kap.appendChild(card);
+      b.alanlar.forEach(function (a) {
+        if (a.tip === "date" && a.bugun) card.querySelector("#" + pre + a.id).valueAsDate = new Date();
+      });
+      var g = {
+        n: function (id) { return PP.oku(card.querySelector("#" + pre + id).value); },
+        bos: function (id) { return card.querySelector("#" + pre + id).value.trim() === ""; },
+        s: function (id) { return card.querySelector("#" + pre + id).value; },
+        d: function (id) { var v = card.querySelector("#" + pre + id).value; return v ? new Date(v + "T00:00:00") : null; }
+      };
+      function calis() {
+        var r = null;
+        try { r = b.hesap(g); } catch (e) { r = null; }
+        card.querySelector(".sonuc").innerHTML = (r && r.length ? r : [["Sonuç", "Değerleri gir", ""]]).map(function (k, j) {
+          return '<div class="kutu' + (r && r.length ? "" : " pasif") + '"><div class="etiket">' + k[0] + '</div><div class="deger"' + (j > 0 ? ' style="font-size:20px"' : "") + ">" + k[1] + '</div><div class="alt">' + (k[2] || "") + "</div></div>";
+        }).join("");
+      }
+      card.addEventListener("input", calis);
+      card.addEventListener("change", calis);
+      calis();
+    });
+  };
+
   window.PP = PP;
 })();

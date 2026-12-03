@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kâr Marjı ve Kâr Oranı Hesaplama | PuanPusula</title>
+<meta name="description" content="Alış ve satış fiyatından kârı, maliyete göre kâr oranını ve satışa göre kâr marjını hesapla. İstenen marj için satış fiyatını bul.">
+<link rel="canonical" href="https://puanpusula.com.tr/kar-marji-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kâr oranı ile kâr marjı arasındaki fark nedir?","acceptedAnswer":{"@type":"Answer","text":"Kâr oranı kârın maliyete, kâr marjı ise kârın satış fiyatına oranıdır. 400'e alıp 600'e satınca kâr oranı %50, kâr marjı %33,3'tür."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Kâr marjı hesaplama</h1>
+  <p class="lead">Kâr oranı ile kâr marjı farklıdır; ikisini birden gör.</p>
+  <div id="arac"></div>
+  <h2>Benzer araçlar</h2><div class="grid-kart"><a class="card" href="kdv-hesaplama.html"><strong>KDV hesaplama</strong><span>KDV dahil ↔ hariç fiyat, %1, %10, %20.</span></a><a class="card" href="indirim-hesaplama.html"><strong>İndirim hesaplama</strong><span>İndirimli fiyat ve gerçek indirim oranı.</span></a><a class="card" href="birim-fiyat-karsilastirma.html"><strong>Hangi paket daha ucuz?</strong><span>Farklı gramaj ve fiyatları birim fiyatla karşılaştır.</span></a></div>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>Kâr oranı ile kâr marjı arasındaki fark nedir?</summary><p>Kâr oranı kârın maliyete, kâr marjı ise kârın satış fiyatına oranıdır. 400'e alıp 600'e satınca kâr oranı %50, kâr marjı %33,3'tür.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"Kâr ve marj",alanlar:[{"id":"a","label":"Alış / maliyet (TL)","ph":"örn. 400"},{"id":"s","label":"Satış fiyatı (TL)","ph":"örn. 600"}],hesap:function (g) { if (!g.n("a") || !g.n("s")) return null; var k = g.n("s") - g.n("a");
+          return [["Kâr", PP.tl(k)], ["Kâr oranı (maliyete göre)", "%" + PP.say(k / g.n("a") * 100, 1)], ["Kâr marjı (satışa göre)", "%" + PP.say(k / g.n("s") * 100, 1)]]; }},{baslik:"İstediğim marj için satış fiyatı",alanlar:[{"id":"a","label":"Maliyet (TL)","ph":"örn. 400"},{"id":"m","label":"Hedef kâr marjı (%)","ph":"örn. 30"}],hesap:function (g) { if (!g.n("a") || g.bos("m") || g.n("m") >= 100) return null; var s = g.n("a") / (1 - g.n("m") / 100);
+          return [["Satış fiyatı", PP.tl(s)], ["Kâr", PP.tl(s - g.n("a"))]]; }}]);</script>
+</body>
+</html>

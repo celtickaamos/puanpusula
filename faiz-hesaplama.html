@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bileşik Faiz Hesaplama – Paranın Gelecekteki Değeri | PuanPusula</title>
+<meta name="description" content="Anapara, yıllık faiz oranı ve süreye göre bileşik faizle birikimin gelecekteki değerini hesapla.">
+<link rel="canonical" href="https://puanpusula.com.tr/faiz-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bileşik faiz nedir?","acceptedAnswer":{"@type":"Answer","text":"Kazanılan faizin anaparaya eklenip sonraki dönemde onun da faiz kazanmasıdır. Formül: Anapara × (1 + r/k)^(k×yıl)."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Bileşik faiz hesaplama</h1>
+  <p class="lead">Faizin faizi zamanla büyür. Brüt hesaplar; vergi ve kesintiler dahil değildir.</p>
+  <div id="arac"></div>
+  <h2>Benzer araçlar</h2><div class="grid-kart"><a class="card" href="zam-hesaplama.html"><strong>Zam hesaplama</strong><span>Zamlı maaş ve zam oranı.</span></a><a class="card" href="kredi-hesaplama.html"><strong>Kredi taksit hesaplama</strong><span>Aylık taksit, toplam ödeme ve toplam faiz.</span></a><a class="card" href="yakit-hesaplama.html"><strong>Yakıt ve yol masrafı hesaplama</strong><span>Yolculuğun yakıt maliyeti ve kişi başı payı.</span></a></div>
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>Bileşik faiz nedir?</summary><p>Kazanılan faizin anaparaya eklenip sonraki dönemde onun da faiz kazanmasıdır. Formül: Anapara × (1 + r/k)^(k×yıl).</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"p","label":"Anapara (TL)","ph":"örn. 50.000"},{"id":"r","label":"Yıllık faiz (%)","ph":"örn. 40"},{"id":"y","label":"Süre (yıl)","ph":"örn. 3"},{"id":"k","label":"Faiz eklenme sıklığı","tip":"select","deger":"12","opts":[["12","Aylık"],["4","3 ayda bir"],["1","Yıllık"]]}],hesap:function (g) { var P = g.n("p"), r = g.n("r") / 100, y = g.n("y"), k = g.n("k"); if (!P || !y || g.bos("r")) return null;
+          var s = P * Math.pow(1 + r / k, k * y);
+          return [["Son tutar", PP.tl(s)], ["Toplam faiz", PP.tl(s - P)], ["Basit faizle olsaydı", PP.tl(P * (1 + r * y))]]; }}]);</script>
+</body>
+</html>

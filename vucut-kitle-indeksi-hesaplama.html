@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vücut Kitle İndeksi (BMI) Hesaplama | PuanPusula</title>
+<meta name="description" content="Boy ve kilona göre vücut kitle indeksini (BMI) ve Dünya Sağlık Örgütü sınıflandırmasındaki kategorini hesapla.">
+<link rel="canonical" href="https://puanpusula.com.tr/vucut-kitle-indeksi-hesaplama.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BMI nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Kilo (kg), boyun metre cinsinden karesine bölünür. 18,5–24,9 arası normal kabul edilir."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="./">Puan<span>Pusula</span></a>
+  <nav class="main">
+    <a href="./">Tüm araçlar</a>
+    <a href="yuzde-hesaplama.html">Yüzde</a>
+    <a href="kdv-hesaplama.html">KDV</a>
+    <a href="kredi-hesaplama.html">Kredi</a>
+    <a href="kart-puani-hesaplama.html">Kart puanı</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+  <h1>Vücut kitle indeksi (BMI) hesaplama</h1>
+  <p class="lead">Bu hesaplama bilgilendirme amaçlıdır, tıbbi değerlendirme yerine geçmez.</p>
+  <div id="arac"></div>
+  
+
+<div class="reklam" aria-hidden="true"></div>
+<section class="faq"><h2>Sık sorulan sorular</h2><details><summary>BMI nasıl hesaplanır?</summary><p>Kilo (kg), boyun metre cinsinden karesine bölünür. 18,5–24,9 arası normal kabul edilir.</p></details></section>
+</div></main>
+<footer class="site"><div class="wrap">
+  © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
+</div></footer>
+<script src="assets/programlar.js"></script>
+<script src="assets/app.js"></script>
+<script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"k","label":"Kilo (kg)","ph":"örn. 72"},{"id":"b","label":"Boy (cm)","ph":"örn. 175"}],hesap:function (g) { var k = g.n("k"), b = g.n("b") / 100; if (!k || !b) return null; var x = k / (b * b);
+          var kat = x < 18.5 ? "Zayıf" : x < 25 ? "Normal" : x < 30 ? "Fazla kilolu" : "Obez";
+          return [["BMI", PP.say(x, 1)], ["Kategori", kat, "DSÖ sınıflandırması"], ["Normal aralık kilosu", PP.say(18.5 * b * b, 0) + " – " + PP.say(24.9 * b * b, 0) + " kg"]]; }}]);</script>
+</body>
+</html>
