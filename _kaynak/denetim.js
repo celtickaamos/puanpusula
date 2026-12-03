@@ -5,6 +5,7 @@ const path = require("path");
 const KOK = path.join(__dirname, "..");
 const html = fs.readdirSync(KOK).filter((f) => f.endsWith(".html") && !/^google[0-9a-f]+\.html$/.test(f));
 const sorun = [];
+const CF = (JSON.parse(fs.readFileSync(path.join(__dirname, "ayarlar.json"), "utf8")).cloudflareAnalyticsToken || "").trim();
 const varMi = (h) => {
   const p = h.split("#")[0].split("?")[0];
   if (!p || p === "/") return true;
@@ -28,6 +29,7 @@ for (const f of html) {
   }
   for (const m of t.matchAll(/src="([^"]+)"/g)) if (!/^https?:/.test(m[1]) && !varMi(m[1])) sorun.push(`${f}: eksik dosya → ${m[1]}`);
   if (/<img(?![^>]*alt=)/.test(t)) sorun.push(`${f}: alt etiketi olmayan görsel`);
+  if (CF && !t.includes(CF)) sorun.push(`${f}: Cloudflare analitik etiketi yok`);
 }
 const sm = fs.readFileSync(path.join(KOK, "sitemap.xml"), "utf8");
 for (const m of sm.matchAll(/<loc>https:\/\/puanpusula\.com\.tr\/([^<]*)<\/loc>/g)) if (m[1] && !fs.existsSync(path.join(KOK, m[1]))) sorun.push(`sitemap: olmayan sayfa → ${m[1]}`);

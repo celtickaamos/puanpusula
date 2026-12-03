@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx7k2lzl">
+<link rel="stylesheet" href="/assets/style.css?v=mx7kjk6h">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bileşik faiz nedir?","acceptedAnswer":{"@type":"Answer","text":"Kazanılan faizin anaparaya eklenip sonraki dönemde onun da faiz kazanmasıdır. Formül: Anapara × (1 + r/k)^(k×yıl)."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tüm araçlar","item":"https://puanpusula.com.tr/"},{"@type":"ListItem","position":2,"name":"Para","item":"https://puanpusula.com.tr/#para"},{"@type":"ListItem","position":3,"name":"Bileşik faiz hesaplama","item":"https://puanpusula.com.tr/faiz-hesaplama.html"}]}</script>
 </head>
@@ -57,11 +57,11 @@
   <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a><a href="/kvkk-aydinlatma.html">KVKK</a><a href="/kullanim-kosullari.html">Kullanım koşulları</a></nav>
   <p class="kucuk-not">© 2026 PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri 03.12.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
 </div></footer>
-<script src="/assets/programlar.js?v=mx7k2lzl"></script>
-<script src="/assets/app.js?v=mx7k2lzl"></script>
+<script src="/assets/programlar.js?v=mx7kjk6h"></script>
+<script src="/assets/app.js?v=mx7kjk6h"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"p","label":"Anapara (TL)","ph":"örn. 50.000"},{"id":"r","label":"Yıllık faiz (%)","ph":"örn. 40"},{"id":"y","label":"Süre (yıl)","ph":"örn. 3"},{"id":"k","label":"Faiz eklenme sıklığı","tip":"select","deger":"12","opts":[["12","Aylık"],["4","3 ayda bir"],["1","Yıllık"]]}],hesap:function (g) { var P = g.n("p"), r = g.n("r") / 100, y = g.n("y"), k = g.n("k"); if (!P || !y || g.bos("r")) return null;
           var s = P * Math.pow(1 + r / k, k * y);
           return [["Son tutar", PP.tl(s)], ["Toplam faiz", PP.tl(s - P)], ["Basit faizle olsaydı", PP.tl(P * (1 + r * y))]]; }}]);</script>
-
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "788f1d84c8c74dd0aeb227a5eef81a1c"}'></script>
 </body>
 </html>

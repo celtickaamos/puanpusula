@@ -15,7 +15,7 @@ const EPOSTA = "previewprojectteam@gmail.com";
 const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, "ayarlar.json"), "utf8"));
 const CF = (AYAR.cloudflareAnalyticsToken || "").trim();
 const ANALITIK = CF
-  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF.replace(/[^a-zA-Z0-9]/g, "")}"}'></script>`
+  ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF.replace(/[^a-zA-Z0-9]/g, "")}"}'></script>`
   : "";
 const ANALITIK_METNI = CF
   ? "Ziyaretçi sayılarını ölçmek için Cloudflare Web Analytics kullanılır. Bu hizmet çerez kullanmaz ve tarayıcıda kalıcı bir tanımlayıcı saklamaz; sayfa adresi, yönlendiren site, tarayıcı ve ülke gibi toplu istatistikler üretir. Ayrıntılar için Cloudflare'in gizlilik politikasına bakabilirsin."
