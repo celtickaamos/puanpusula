@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=mx7igde5">
+<link rel="stylesheet" href="/assets/style.css?v=mx7iytph">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Birim fiyat nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Fiyat miktara bölünür. Karşılaştırmayı kolaylaştırmak için sonuç 1.000 birime (1 kg, 1 litre ya da 1.000 adet) göre gösterilir."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tüm araçlar","item":"https://puanpusula.com.tr/"},{"@type":"ListItem","position":2,"name":"Alışveriş ve iş","item":"https://puanpusula.com.tr/#alisveris"},{"@type":"ListItem","position":3,"name":"Hangi paket daha ucuz?","item":"https://puanpusula.com.tr/birim-fiyat-karsilastirma.html"}]}</script>
 </head>
@@ -57,8 +57,8 @@
   <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a></nav>
   <p class="kucuk-not">© 2026 PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
 </div></footer>
-<script src="/assets/programlar.js?v=mx7igde5"></script>
-<script src="/assets/app.js?v=mx7igde5"></script>
+<script src="/assets/programlar.js?v=mx7iytph"></script>
+<script src="/assets/app.js?v=mx7iytph"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"f1","label":"1. ürün fiyatı (TL)","ph":"örn. 89,90"},{"id":"m1","label":"1. ürün miktarı (g, ml ya da adet)","ph":"örn. 500"},{"id":"f2","label":"2. ürün fiyatı (TL)","ph":"örn. 159,90"},{"id":"m2","label":"2. ürün miktarı","ph":"örn. 1000"}],hesap:function (g) { if (!g.n("f1") || !g.n("m1") || !g.n("f2") || !g.n("m2")) return null;
           var b1 = g.n("f1") / g.n("m1") * 1000, b2 = g.n("f2") / g.n("m2") * 1000, uc = b1 <= b2 ? 1 : 2, fark = Math.abs(b1 - b2) / Math.max(b1, b2) * 100;
           return [[uc + ". ürün daha ucuz", "%" + PP.say(fark, 1) + " daha avantajlı"], ["1. ürün (1.000 birim)", PP.tl(b1)], ["2. ürün (1.000 birim)", PP.tl(b2)]]; }}]);</script>

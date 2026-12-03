@@ -1,0 +1,623 @@
+/*
+ * PuanPusula sayfa üreticisi
+ * Kullanım:  node araclar/olustur.js
+ * site/assets/programlar.js verisinden tüm HTML sayfalarını ve sitemap.xml'i üretir.
+ */
+const fs = require("fs");
+const path = require("path");
+
+const SITE = path.join(__dirname, "..");
+const ALAN = "https://puanpusula.com.tr/";
+const BUGUN = new Date().toISOString().slice(0, 10);
+const SURUM = Date.now().toString(36); // her üretimde değişir, önbelleği tazeler
+const TARIH_TR = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+const EPOSTA = "previewprojectteam@gmail.com";
+
+// programlar.js tarayıcı için yazıldı; window nesnesini taklit ederek okuyoruz
+const window = {};
+eval(fs.readFileSync(path.join(SITE, "assets", "programlar.js"), "utf8"));
+const PROG = window.PROGRAMLAR;
+const KONTROL = window.PP_KONTROL;
+
+const kac = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tl = (x) => x.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+const sayi = (x) => x.toLocaleString("tr-TR", { maximumFractionDigits: 0 });
+const oran = (p) => (p.deger === 1 ? `1 ${p.birim} = 1 TL` : `${sayi(1 / p.deger)} ${p.birim} = 1 TL`);
+
+function sayfa({ dosya, baslik, aciklama, icerik, faq, noindex, script, yol }) {
+  const canon = ALAN + (dosya === "index.html" ? "" : dosya);
+  const yolLd = yol
+    ? `<script type="application/ld+json">${JSON.stringify({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: yol.map(([ad, h], i) => ({ "@type": "ListItem", position: i + 1, name: ad, item: ALAN + h.replace(/^\//, "") })),
+      })}</script>\n`
+    : "";
+  const yolHtml = yol
+    ? `<nav class="yol" aria-label="Sayfa yolu">${yol.map(([ad, h], i) => (i < yol.length - 1 ? `<a href="${h}">${kac(ad)}</a><span>›</span>` : `<span aria-current="page">${kac(ad)}</span>`)).join("")}</nav>`
+    : "";
+  const faqLd = faq
+    ? `<script type="application/ld+json">${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      })}</script>\n`
+    : "";
+  const faqHtml = faq
+    ? `<section class="faq"><h2>Sık sorulan sorular</h2>${faq
+        .map(([q, a]) => `<details><summary>${kac(q)}</summary><p>${kac(a)}</p></details>`)
+        .join("")}</section>`
+    : "";
+  return `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${kac(baslik)}</title>
+<meta name="description" content="${kac(aciklama)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">`}
+<meta name="theme-color" content="#0b1b3a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PuanPusula">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="${kac(baslik.replace(/ \| PuanPusula$/, ""))}">
+<meta property="og:description" content="${kac(aciklama)}">
+<meta property="og:url" content="${canon}">
+<meta property="og:image" content="${ALAN}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=${SURUM}">
+${faqLd}${yolLd}</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Puan<span>Pusula</span></a>
+  <nav class="main">
+${[
+  ["/", "index.html", "Tüm araçlar"],
+  ["/yuzde-hesaplama.html", "yuzde-hesaplama.html", "Yüzde"],
+  ["/kdv-hesaplama.html", "kdv-hesaplama.html", "KDV"],
+  ["/maas-hesaplama.html", "maas-hesaplama.html", "Maaş"],
+  ["/kredi-hesaplama.html", "kredi-hesaplama.html", "Kredi"],
+  ["/kart-puani-hesaplama.html", "kart-puani-hesaplama.html", "Kart puanı"],
+].map(([h, d, ad]) => `    <a href="${h}"${dosya === d ? ' aria-current="page"' : ""}>${ad}</a>`).join("\n")}
+  </nav>
+</div></header>
+<main><div class="wrap">
+${yolHtml}
+${icerik}
+<div class="reklam" aria-hidden="true"></div>
+${faqHtml}
+</div></main>
+<footer class="site"><div class="wrap alt-bilgi">
+  <div><a class="logo" href="/">Puan<span>Pusula</span></a><p>Günlük hesapların pusulası. Ücretsiz, üyeliksiz hesaplama araçları.</p></div>
+  <nav aria-label="Alt menü"><a href="/">Tüm araçlar</a><a href="/hakkimizda.html">Hakkımızda</a><a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a><a href="/iletisim.html">İletişim</a><a href="/gizlilik.html">Gizlilik</a></nav>
+  <p class="kucuk-not">© ${new Date().getFullYear()} PuanPusula · Hesaplamalar bilgilendirme amaçlıdır, resmi işlemlerde kurumların güncel verileri esas alınmalıdır. Kart puanı bilgileri ${KONTROL} tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.</p>
+</div></footer>
+<script src="/assets/programlar.js?v=${SURUM}"></script>
+<script src="/assets/app.js?v=${SURUM}"></script>
+${script ? `<script>${script}</script>` : ""}
+</body>
+</html>
+`;
+}
+
+function rozet(p) {
+  return p.dogrulama === "resmi"
+    ? `<span class="rozet ok">Resmi kaynakta doğrulandı</span>`
+    : `<span class="rozet uyar">Yaygın kabul gören oran · bankanızdan teyit edin</span>`;
+}
+
+const dosyalar = {};
+
+/* ---------- Ana sayfa ---------- */
+dosyalar["kart-puani-hesaplama.html"] = sayfa({
+  dosya: "kart-puani-hesaplama.html",
+  baslik: "Kart Puanım Kaç TL? Bonus, MaxiPuan, Worldpuan Hesaplama | PuanPusula",
+  aciklama: "Bonus, MaxiPuan, Worldpuan, ParafPara, chip-para ve Bankkart Lira puanlarının TL karşılığını anında hesapla. Silinme tarihlerini öğren. Ücretsiz, üyeliksiz.",
+  icerik: `
+  <h1>Kart puanın kaç TL eder?</h1>
+  <p class="lead">Puan türünü seç, miktarı yaz, TL karşılığını hemen gör. Bonus, MaxiPuan, Worldpuan, ParafPara, chip-para ve Bankkart Lira için.</p>
+  <section class="card"><div id="hesap"></div></section>
+
+  <div class="soz">
+    <div><strong>Kart satmıyoruz</strong><span>Sana ürün pazarlamıyoruz; sadece puanını en iyi nasıl kullanacağını gösteriyoruz.</span></div>
+    <div><strong>Telefon numarası yok</strong><span>Üyelik, form, “sizi arayalım” yok. Girdiğin rakamlar cihazından çıkmaz.</span></div>
+    <div><strong>Kaynağı belli bilgi</strong><span>Her değerin yanında bankanın resmi kaynağı ve son kontrol tarihi yazar.</span></div>
+  </div>
+
+  <h2>Puanını kazanca çeviren araçlar</h2>
+  <div class="grid-kart">
+    <a class="card" href="kampanya-hesaplama.html"><strong>Kampanya hesaplayıcı</strong><span>“3.000 TL'ye 300 Bonus” gerçekte yüzde kaç indirim? Hedefe ne kadar kaldı?</span></a>
+    <a class="card" href="puan-hatirlatici.html"><strong>Silinme hatırlatıcı</strong><span>Puanının silinme tarihini telefon takvimine tek tıkla ekle.</span></a>
+    <a class="card" href="puanlarim.html"><strong>Tüm puanlarım</strong><span>Bütün kartlarındaki puanların toplam kaç TL ediyor?</span></a>
+  </div>
+
+  <h2>Puan türleri</h2>
+  <div class="grid-kart">
+  ${PROG.map(
+    (p) => `<a class="card" href="${p.sayfa}"><strong>${kac(p.ad)}</strong><span>${kac(p.banka)}<br>${oran(p)}</span></a>`
+  ).join("\n  ")}
+  </div>
+
+  <h2>Puanların silinmesin</h2>
+  <div class="card">
+    <p style="margin-top:0">Bazı puanların süresi var. Örneğin MaxiPuanlar kazanıldıkları yılı izleyen iki yılın sonunda silinir; 2024'te kazandığın MaxiPuanlar <strong>31 Aralık 2026</strong>'da silinecek.</p>
+    <a class="btn" href="puan-silinme-tarihleri.html">Silinme tarihlerini gör</a>
+  </div>
+`,
+  faq: [
+    ["1 Bonus kaç TL?", "Garanti BBVA'ya göre 1 Bonus 1 TL değerindedir."],
+    ["1 MaxiPuan kaç TL?", "Maximum'un resmi açıklamasına göre 1 MaxiPuan 1 TL değerindedir."],
+    ["1 Worldpuan kaç TL?", "Yaygın kabul gören orana göre 200 Worldpuan 1 TL eder, yani 1 Worldpuan 0,005 TL'dir. World Mobil uygulaması puanı çoğu zaman doğrudan TL olarak gösterir."],
+    ["Kart puanları nakde çevrilebilir mi?", "Genel olarak hayır. Bankalar puanları nakit olarak ödemez; puanlar üye işyerlerinde alışverişte veya bankanın sunduğu seçeneklerde kullanılır."],
+  ],
+  script: `PP.hesaplayici(document.getElementById("hesap"), "bonus");`,
+});
+
+/* ---------- Program sayfaları ---------- */
+const TABLO = [100, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000];
+PROG.forEach((p) => {
+  const ornek = p.deger === 1 ? 1000 : 10000;
+  dosyalar[p.sayfa] = sayfa({
+    dosya: p.sayfa,
+    baslik: `${p.ad} Kaç TL? ${sayi(ornek)} ${p.birim} Kaç TL Eder (2026) | PuanPusula`,
+    aciklama: `${p.ad} puanının TL karşılığını hesapla: ${oran(p)}. ${sayi(ornek)} ${p.birim} ${tl(ornek * p.deger)} eder. Silinme kuralı ve kaynak bilgisiyle.`,
+    icerik: `
+  <h1>${kac(p.ad)} kaç TL?</h1>
+  <p class="lead"><strong>${oran(p)}</strong>. ${kac(p.banka)} için geçerlidir. ${rozet(p)}</p>
+  <section class="card"><h2>${kac(p.ad)} hesaplama</h2><div id="hesap"></div></section>
+  ${p.not ? `<p class="uyari">${kac(p.not)}</p>` : ""}
+
+  <h2>${kac(p.ad)} TL karşılık tablosu</h2>
+  <div class="card tablo-kaydir">
+    <table class="liste"><thead><tr><th>${kac(p.birim)}</th><th class="sayi">TL karşılığı</th></tr></thead><tbody>
+    ${TABLO.map((m) => `<tr><td>${sayi(m)} ${kac(p.birim)}</td><td class="sayi">${tl(m * p.deger)}</td></tr>`).join("")}
+    </tbody></table>
+  </div>
+
+  <h2>${kac(p.ad)} ne zaman silinir?</h2>
+  <div class="card"><p style="margin:0">${kac(p.silinme)}</p></div>
+
+  <p class="uyari">Kaynak: <a href="${p.kaynak}" rel="noopener nofollow">${kac(p.kaynakAd)}</a> · Son kontrol: ${KONTROL}. Bankanın güncel koşulları geçerlidir.</p>
+`,
+    faq: [
+      [`1 ${p.birim} kaç TL?`, `${oran(p)}. Yani 1 ${p.birim} ${tl(p.deger)} değerindedir.`],
+      [`${sayi(ornek)} ${p.birim} kaç TL?`, `${sayi(ornek)} ${p.birim} ${tl(ornek * p.deger)} eder.`],
+      [`${p.ad} ne zaman silinir?`, p.silinme],
+    ],
+    script: `PP.hesaplayici(document.getElementById("hesap"), "${p.id}");`,
+  });
+});
+
+/* ---------- Tüm puanlarım ---------- */
+dosyalar["puanlarim.html"] = sayfa({
+  dosya: "puanlarim.html",
+  baslik: "Tüm Kart Puanlarım Toplam Kaç TL? | PuanPusula",
+  aciklama: "Bonus, MaxiPuan, Worldpuan, ParafPara, chip-para ve Bankkart Lira puanlarını tek seferde gir, toplam TL karşılığını gör. Ücretsiz, üyeliksiz.",
+  icerik: `
+  <h1>Tüm puanların toplam kaç TL?</h1>
+  <p class="lead">Her karttaki puanını yaz, hepsinin toplam TL karşılığını gör. Bilgiler cihazından çıkmaz.</p>
+  <section class="card">
+    <table class="liste" id="tum"><thead><tr><th>Puan türü</th><th>Miktar</th><th class="sayi">TL</th></tr></thead><tbody>
+    ${PROG.map(
+      (p) => `<tr data-id="${p.id}"><td><a href="${p.sayfa}">${kac(p.ad)}</a></td><td><input class="kucuk" inputmode="decimal" aria-label="${kac(p.ad)} miktarı" placeholder="0"></td><td class="sayi tl">0,00 TL</td></tr>`
+    ).join("")}
+    </tbody></table>
+    <div class="sonuc" style="margin-top:14px" aria-live="polite"><div class="kutu"><div class="etiket">Toplam</div><div class="deger" id="toplam">0,00 TL</div><div class="alt">Bu kadar alışveriş değerin bankada duruyor.</div></div></div>
+  </section>
+`,
+  script: `
+(function(){
+  var t=document.getElementById("tum");
+  var KEY="pp_puanlar_v1", kayit={};
+  try{kayit=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
+  t.querySelectorAll("tr[data-id]").forEach(function(tr){var i=tr.querySelector("input"); if(kayit[tr.dataset.id]) i.value=kayit[tr.dataset.id];});
+  function hesap(){
+    var top=0;
+    t.querySelectorAll("tr[data-id]").forEach(function(tr){
+      var p=PP.bul(tr.dataset.id), v=tr.querySelector("input").value, m=PP.oku(v)*p.deger;
+      kayit[tr.dataset.id]=v; top+=m; tr.querySelector(".tl").textContent=PP.tl(m);
+    });
+    document.getElementById("toplam").textContent=PP.tl(top);
+    try{localStorage.setItem(KEY,JSON.stringify(kayit));}catch(e){}
+  }
+  t.addEventListener("input",hesap); hesap();
+})();`,
+});
+
+/* ---------- Silinme tarihleri ---------- */
+dosyalar["puan-silinme-tarihleri.html"] = sayfa({
+  dosya: "puan-silinme-tarihleri.html",
+  baslik: "Kart Puanları Ne Zaman Silinir? MaxiPuan, Bonus, Worldpuan Silinme Tarihleri | PuanPusula",
+  aciklama: "MaxiPuan, Bonus, Worldpuan, ParafPara ve chip-para puanlarının silinme kuralları. MaxiPuan silinme tarihi hesaplayıcı ile puanlarını kaybetme.",
+  icerik: `
+  <h1>Kart puanları ne zaman silinir?</h1>
+  <p class="lead">Her puan programının kuralı farklı. Aşağıda resmi kaynaklardan derlenmiş kuralları ve MaxiPuan silinme tarihi hesaplayıcısını bulabilirsin.</p>
+
+  <section class="card">
+    <h2>MaxiPuan silinme tarihi hesapla</h2>
+    <div class="row">
+      <div class="field"><label for="yil">MaxiPuanı kazandığın yıl</label>
+        <select id="yil">${[2023, 2024, 2025, 2026].map((y) => `<option${y === 2024 ? " selected" : ""}>${y}</option>`).join("")}</select></div>
+    </div>
+    <div class="sonuc" aria-live="polite"><div class="kutu"><div class="etiket">Silinme tarihi</div><div class="deger" id="silinme"></div><div class="alt" id="kalan"></div></div></div>
+    <p class="uyari">Kampanyayla kazanılan MaxiPuanların kampanya metninde yazan ayrı bir son tarihi olabilir.</p>
+  </section>
+
+  ${PROG.map(
+    (p) => `<div class="card"><h2 style="margin-top:0"><a href="${p.sayfa}">${kac(p.ad)}</a></h2><p>${kac(p.silinme)}</p><p class="uyari" style="margin:0">Kaynak: <a href="${p.kaynak}" rel="noopener nofollow">${kac(p.kaynakAd)}</a></p></div>`
+  ).join("\n  ")}
+`,
+  faq: [
+    ["MaxiPuanlar ne zaman silinir?", "Kampanya dışı harcamalardan bir takvim yılında kazanılan MaxiPuanlar, izleyen iki yılın sonunda silinir. Örneğin 2024'te kazanılanlar 31 Aralık 2026'da silinir."],
+    ["Bonus puanların süresi var mı?", "Garanti BBVA'ya göre normal harcamalardan kazanılan Bonusların son kullanma tarihi yoktur; kampanya Bonusları kampanya metnindeki tarihte geri alınabilir."],
+  ],
+  script: `
+(function(){
+  var s=document.getElementById("yil");
+  function g(){
+    var y=+s.value+2, son=new Date(y,11,31), bugun=new Date(); bugun.setHours(0,0,0,0);
+    var gun=Math.round((son-bugun)/864e5);
+    document.getElementById("silinme").textContent="31 Aralık "+y;
+    document.getElementById("kalan").textContent= gun<0 ? "Bu tarih geçti; bu yıla ait MaxiPuanlar silinmiş olmalı." : (gun===0?"Bugün son gün!":gun+" gün kaldı");
+  }
+  s.addEventListener("change",g); g();
+})();`,
+});
+
+const progSecenek = (sec) =>
+  PROG.map((p) => `<option value="${p.id}"${p.id === sec ? " selected" : ""}>${kac(p.ad)}</option>`).join("");
+
+/* ---------- Kampanya hesaplayıcı ---------- */
+dosyalar["kampanya-hesaplama.html"] = sayfa({
+  dosya: "kampanya-hesaplama.html",
+  baslik: "Kredi Kartı Kampanya Hesaplama: Kampanya Gerçekte Yüzde Kaç İndirim? | PuanPusula",
+  aciklama: "“3.000 TL harcamana 300 TL Bonus” gibi kart kampanyalarının gerçek indirim oranını, hedefe kalan harcamayı ve en verimli harcama tutarını hesapla.",
+  icerik: `
+  <h1>Kampanya gerçekte kaç para kazandırıyor?</h1>
+  <p class="lead">Bankanın kampanya metnindeki rakamları gir; gerçek indirim oranını, hedefe ne kadar kaldığını ve en verimli harcama tutarını gör.</p>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tip">
+      <button role="tab" aria-selected="true" data-t="esik">Tek hedef<br><small>“3.000 TL'ye 300 TL”</small></button>
+      <button role="tab" aria-selected="false" data-t="her">Her X TL'ye<br><small>“Her 500 TL'ye 50 TL”</small></button>
+    </div>
+    <div class="row">
+      <div class="field"><label for="k-prog">Kampanyada verilen puan</label><select id="k-prog">${progSecenek("bonus")}</select></div>
+      <div class="field mod-esik"><label for="k-esik">Harcama hedefi (TL)</label><input id="k-esik" inputmode="decimal" placeholder="örn. 3.000"></div>
+      <div class="field mod-her" hidden><label for="k-x">Her kaç TL harcamaya</label><input id="k-x" inputmode="decimal" placeholder="örn. 500"></div>
+      <div class="field"><label for="k-odul" id="k-odul-l">Kazanılacak puan (kampanyada yazan)</label><input id="k-odul" inputmode="decimal" placeholder="örn. 300"></div>
+      <div class="field mod-her" hidden><label for="k-tavan">En fazla puan (varsa)</label><input id="k-tavan" inputmode="decimal" placeholder="örn. 300"></div>
+      <div class="field"><label for="k-harca">Planladığın toplam harcama (TL)</label><input id="k-harca" inputmode="decimal" placeholder="boşsa hedef alınır"></div>
+      <div class="field mod-esik"><label for="k-simdi">Şu ana kadar harcadığın (TL)</label><input id="k-simdi" inputmode="decimal" placeholder="örn. 1.200"></div>
+    </div>
+    <p class="uyari" id="k-not" style="margin:0 0 12px"></p>
+    <div class="sonuc" id="k-sonuc" aria-live="polite"></div>
+    <p class="uyari" id="k-yorum"></p>
+  </section>
+
+  <div class="card">
+    <h2 style="margin-top:0">Akıllı kullanım ipuçları</h2>
+    <p><strong>Yalnızca zaten yapacağın harcamaları kampanyaya yönlendir.</strong> Kampanya için ekstra harcama yaparsan kazandığın puan, harcadığın paranın küçük bir kısmıdır.</p>
+    <p><strong>Katılım şartını unutma.</strong> Birçok kampanya SMS veya uygulamadan katılım ister; katılmadan yapılan harcamalar sayılmayabilir.</p>
+    <p style="margin-bottom:0"><strong>Puanın son kullanma tarihini not et.</strong> Kampanya puanlarının çoğu kısa sürede silinir. <a href="puan-hatirlatici.html">Takvimine hatırlatma ekle →</a></p>
+  </div>
+`,
+  faq: [
+    ["Kampanyanın gerçek indirim oranı nasıl hesaplanır?", "Kazanılan puanın TL değeri, kampanya için yapılan toplam harcamaya bölünür. Örneğin 3.000 TL harcamaya 300 TL değerinde puan veren kampanya %10 geri dönüş sağlar."],
+    ["Hedefi aşarsam daha çok puan kazanır mıyım?", "Tek hedefli kampanyalarda hayır; hedefi aşan harcama ek puan getirmez ve gerçek indirim oranını düşürür. Kademeli kampanyalarda ise üst sınıra kadar her kademe ek puan getirir."],
+  ],
+  script: `
+(function(){
+  var tip="esik", $=function(i){return document.getElementById(i);};
+  document.getElementById("tip").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-t]"); if(!b) return; tip=b.dataset.t;
+    this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});
+    document.querySelectorAll(".mod-esik").forEach(function(el){el.hidden=tip!=="esik";});
+    document.querySelectorAll(".mod-her").forEach(function(el){el.hidden=tip!=="her";});
+    $("k-odul-l").textContent = tip==="esik" ? "Kazanılacak puan" : "Her seferde kazanılacak puan";
+    h();
+  });
+  function kutu(e,d,a){return '<div class="kutu"><div class="etiket">'+e+'</div><div class="deger">'+d+'</div><div class="alt">'+(a||"")+'</div></div>';}
+  function yuzde(x){return "%"+(x*100).toLocaleString("tr-TR",{maximumFractionDigits:1});}
+  function h(){
+    var p0=PP.bul($("k-prog").value), odul=PP.oku($("k-odul").value), harca=PP.oku($("k-harca").value), out="", yorum="";
+    // Kampanya metinleri ödülü TL cinsinden yazar ("300 TL Worldpuan"); bu yüzden girilen değer TL kabul edilir
+    var p={birim: p0.deger===1 ? p0.birim : "TL "+p0.birim, deger: 1};
+    $("k-not").textContent = p0.deger===1 ? "" : "Kampanya metnindeki TL tutarını yaz (örn. “300 TL Worldpuan” için 300).";
+    if(tip==="esik"){
+      var esik=PP.oku($("k-esik").value), simdi=PP.oku($("k-simdi").value);
+      if(!esik||!odul){ $("k-sonuc").innerHTML=kutu("Sonuç","Rakamları gir","Hedef ve puan miktarı gerekli"); $("k-yorum").textContent=""; return; }
+      if(!harca) harca=esik;
+      var tl=odul*p.deger, kazanc= harca>=esik ? tl : 0, kalan=Math.max(0,esik-simdi);
+      out+=kutu("Kazanacağın", PP.tl(kazanc), harca>=esik ? PP.sayi(odul)+" "+p.birim : "Hedefe ulaşmazsan puan yok");
+      out+=kutu("Gerçek indirim", harca>0&&kazanc? yuzde(kazanc/harca) : "%0", "Harcamana göre geri dönüş");
+      out+=kutu("Hedefe kalan", PP.tl(kalan), simdi? PP.tl(simdi)+" harcadın" : "");
+      yorum = harca>esik ? "Hedefi "+PP.tl(harca-esik)+" aşıyorsun. Fazla harcama ek puan getirmez; en verimli tutar tam "+PP.tl(esik)+"." :
+              harca<esik ? "Planladığın harcama hedefin altında; kampanyadan puan kazanamazsın." :
+              "Tam hedef kadar harcıyorsun; bu kampanyanın en verimli kullanımı.";
+    } else {
+      var x=PP.oku($("k-x").value), tavan=PP.oku($("k-tavan").value);
+      if(!x||!odul||!harca){ $("k-sonuc").innerHTML=kutu("Sonuç","Rakamları gir","Kademe tutarı, puan ve harcama gerekli"); $("k-yorum").textContent=""; return; }
+      var adet=Math.floor(harca/x), puan=adet*odul; if(tavan) puan=Math.min(puan,tavan);
+      var tl2=puan*p.deger, verimli = tavan ? Math.ceil(tavan/odul)*x : null;
+      out+=kutu("Kazanacağın", PP.tl(tl2), PP.sayi(puan)+" "+p.birim);
+      out+=kutu("Gerçek indirim", yuzde(harca? tl2/harca : 0), "Harcamana göre geri dönüş");
+      if(verimli) out+=kutu("Tavana ulaşmak için", PP.tl(verimli), "Bundan fazlası ek puan getirmez");
+      var artan = harca - adet*x;
+      yorum = (verimli && harca>verimli) ? "Tavanı "+PP.tl(harca-verimli)+" aşıyorsun; bu kısım puan getirmiyor." :
+              (artan>0 ? "Son "+PP.tl(artan)+" bir sonraki kademeye ulaşmıyor. "+PP.tl(x-artan)+" daha harcarsan bir kademe daha kazanırsın — ama sadece zaten yapacağın bir harcamaysa." : "Harcaman kademelere tam oturuyor.");
+    }
+    $("k-sonuc").innerHTML=out; $("k-yorum").textContent=yorum;
+  }
+  document.querySelector("main").addEventListener("input",h);
+  document.querySelector("main").addEventListener("change",h);
+  h();
+})();`,
+});
+
+/* ---------- Puan hatırlatıcı ---------- */
+dosyalar["puan-hatirlatici.html"] = sayfa({
+  dosya: "puan-hatirlatici.html",
+  baslik: "Kart Puanı Silinme Hatırlatıcı: Puanların Silinmeden Takvimine Ekle | PuanPusula",
+  aciklama: "Bonus, MaxiPuan, Worldpuan ve diğer kart puanlarının silinme tarihini telefonunun takvimine tek tıkla ekle. Üyelik yok, ücretsiz.",
+  icerik: `
+  <h1>Puanların silinmesin</h1>
+  <p class="lead">Puanının silinme tarihini gir, telefonunun takvimine hatırlatma ekle. Üyelik yok, bilgilerin bize gelmez.</p>
+  <section class="card">
+    <div class="row">
+      <div class="field"><label for="h-prog">Puan türü</label><select id="h-prog">${progSecenek("maxipuan")}</select></div>
+      <div class="field"><label for="h-miktar">Puan miktarı (isteğe bağlı)</label><input id="h-miktar" inputmode="decimal" placeholder="örn. 2.500"></div>
+      <div class="field"><label for="h-tarih">Silinme tarihi</label><input id="h-tarih" type="date"></div>
+      <div class="field"><label for="h-once">Kaç gün önce hatırlatayım?</label><select id="h-once"><option value="3">3 gün önce</option><option value="7" selected>7 gün önce</option><option value="14">14 gün önce</option><option value="30">30 gün önce</option></select></div>
+    </div>
+    <p class="uyari" id="h-ipucu"></p>
+    <div class="sonuc" aria-live="polite"><div class="kutu"><div class="etiket">Hatırlatma günü</div><div class="deger" id="h-gun">–</div><div class="alt" id="h-alt"></div></div></div>
+    <div class="paylas">
+      <a class="btn" id="h-google" href="#" target="_blank" rel="noopener">Google Takvim'e ekle</a>
+      <button class="btn ghost" id="h-ics">Telefon takvimine ekle (iPhone / Outlook)</button>
+    </div>
+    <p class="uyari" id="h-mesaj" role="status"></p>
+  </section>
+  <p class="uyari">Silinme tarihini bilmiyorsan <a href="puan-silinme-tarihleri.html">silinme kurallarına</a> bak ya da bankanın uygulamasındaki puan detayını kontrol et.</p>
+`,
+  faq: [
+    ["Hatırlatma nasıl çalışıyor?", "Seçtiğin gün için takvimine bir etkinlik eklenir. Telefonun o gün sana bildirim gönderir. Bilgilerin PuanPusula'ya gönderilmez."],
+    ["MaxiPuanlarımın silinme tarihini nereden bilirim?", "Kampanya dışı harcamalardan kazanılan MaxiPuanlar, kazanıldıkları yılı izleyen iki yılın sonunda (31 Aralık) silinir. Kampanya MaxiPuanlarının tarihi kampanya metninde yazar."],
+  ],
+  script: `
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  var yil=new Date().getFullYear(); $("h-tarih").value=yil+"-12-31";
+  function iso(d){return d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);}
+  function bilgi(){
+    var p=PP.bul($("h-prog").value), m=PP.oku($("h-miktar").value), t=$("h-tarih").value;
+    if(!t) return null;
+    var sil=new Date(t+"T00:00:00"), hat=new Date(sil); hat.setDate(hat.getDate()-(+$("h-once").value));
+    var miktar = m ? PP.sayi(m)+" "+p.birim+" ("+PP.tl(m*p.deger)+")" : p.birim+" puanların";
+    var silStr=sil.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+    return {p:p, sil:sil, hat:hat, baslik:"⏰ "+miktar+" "+silStr+" tarihinde siliniyor",
+      aciklama:"Kart puanların silinmeden harca. Puan değeri ve nerede kullanılır: https://puanpusula.com.tr/"+p.sayfa};
+  }
+  function g(){
+    var b=bilgi(); $("h-ipucu").textContent = $("h-prog").value==="maxipuan" ? "MaxiPuan: "+(yil-2)+" yılında kazandıkların 31 Aralık "+yil+" tarihinde silinir." : "";
+    if(!b){ $("h-gun").textContent="–"; return; }
+    $("h-gun").textContent=b.hat.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+    var kalan=Math.round((b.hat-new Date().setHours(0,0,0,0))/864e5);
+    $("h-alt").textContent= kalan<0 ? "Bu tarih geçti; daha yakın bir hatırlatma seç." : kalan+" gün sonra";
+    var bitis=new Date(b.hat); bitis.setDate(bitis.getDate()+1);
+    $("h-google").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(b.baslik)+"&dates="+iso(b.hat)+"/"+iso(bitis)+"&details="+encodeURIComponent(b.aciklama);
+  }
+  $("h-ics").addEventListener("click",function(){
+    var b=bilgi(); if(!b) return;
+    var bitis=new Date(b.hat); bitis.setDate(bitis.getDate()+1);
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PuanPusula//TR","BEGIN:VEVENT",
+      "UID:"+Date.now()+"@puanpusula.com.tr","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+      "DTSTART;VALUE=DATE:"+iso(b.hat),"DTEND;VALUE=DATE:"+iso(bitis),
+      "SUMMARY:"+b.baslik.replace(/[,;]/g,"\\\\$&"),"DESCRIPTION:"+b.aciklama.replace(/[,;]/g,"\\\\$&"),
+      "BEGIN:VALARM","TRIGGER:PT9H","ACTION:DISPLAY","DESCRIPTION:"+b.baslik.replace(/[,;]/g,"\\\\$&"),"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\\r\\n");
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download="puan-hatirlatma.ics"; document.body.appendChild(a); a.click(); a.remove();
+    $("h-mesaj").textContent="Dosya indirildi. Açınca takvimine eklenir.";
+  });
+  document.querySelector("main").addEventListener("input",g);
+  document.querySelector("main").addEventListener("change",g);
+  g();
+})();`,
+});
+
+/* ---------- Hesaplama araçları ---------- */
+const ARACLAR = require("./araclar-tanim.js");
+const blokJs = (bloklar) =>
+  "[" + bloklar.map((b) => `{baslik:${JSON.stringify(b.baslik || "")},alanlar:${JSON.stringify(b.alanlar)},hesap:${b.hesap.toString()}}`).join(",") + "]";
+const benzer = (a) =>
+  ARACLAR.filter((x) => x !== a && x.kategori === a.kategori).slice(0, 4)
+    .map((x) => `<a class="card" href="${x.dosya}"><strong>${kac(x.h1)}</strong><span>${kac(x.kisa)}</span></a>`).join("");
+
+const KAT = {
+  "Çalışma ve ev": ["calisma", "⌂"], "Matematik": ["matematik", "∑"], "Alışveriş ve iş": ["alisveris", "%"],
+  "Para": ["para", "₺"], "Tarih ve zaman": ["tarih", "◷"], "Sağlık": ["saglik", "♥"], "Kart puanları": ["kart", "★"],
+};
+ARACLAR.forEach((a) => {
+  dosyalar[a.dosya] = sayfa({
+    dosya: a.dosya, baslik: a.baslik, aciklama: a.aciklama, faq: a.faq,
+    yol: [["Tüm araçlar", "/"], [a.kategori, "/#" + KAT[a.kategori][0]], [a.h1, "/" + a.dosya]],
+    icerik: `
+  <h1>${kac(a.h1)}</h1>
+  <p class="lead">${kac(a.lead)}</p>
+  <p class="guncel"><span class="kat-etiket" data-k="${KAT[a.kategori][0]}">${KAT[a.kategori][1]} ${kac(a.kategori)}</span> Son güncelleme: ${TARIH_TR} · <a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a></p>
+  <div id="arac"></div>
+  ${benzer(a) ? `<h2>Benzer araçlar</h2><div class="grid-kart">${benzer(a)}</div>` : ""}
+`,
+    script: `PP.arac(document.getElementById("arac"), ${blokJs(a.bloklar)});`,
+  });
+});
+
+/* ---------- Ana sayfa: tüm araçlar ---------- */
+const KART_ARACLARI = [
+  { dosya: "kart-puani-hesaplama.html", h1: "Kart puanı kaç TL?", kisa: "Bonus, MaxiPuan, Worldpuan ve diğerleri." },
+  { dosya: "kampanya-hesaplama.html", h1: "Kart kampanyası hesaplama", kisa: "Kampanya gerçekte yüzde kaç indirim?" },
+  { dosya: "puan-silinme-tarihleri.html", h1: "Puan silinme tarihleri", kisa: "Puanların ne zaman silinir?" },
+  { dosya: "puan-hatirlatici.html", h1: "Puan silinme hatırlatıcı", kisa: "Silinme tarihini takvimine ekle." },
+];
+const KATEGORILER = [...new Set(ARACLAR.map((a) => a.kategori))];
+const kartHtml = (x, ikon) => `<a class="card arac-kart" href="${x.dosya}" data-ara="${kac((x.h1 + " " + x.kisa).toLocaleLowerCase("tr"))}"><i class="ikon">${ikon}</i><div><strong>${kac(x.h1)}</strong><span>${kac(x.kisa)}</span></div></a>`;
+const katBolum = (ad, liste) => `<section class="kat" id="${KAT[ad][0]}" data-k="${KAT[ad][0]}"><h2>${kac(ad)}</h2><div class="grid-kart">${liste.map((x) => kartHtml(x, KAT[ad][1])).join("")}</div></section>`;
+dosyalar["index.html"] = sayfa({
+  dosya: "index.html",
+  baslik: "PuanPusula – Ücretsiz Hesaplama Araçları: Yüzde, KDV, Kredi, Yaş",
+  aciklama: "Yüzde, KDV, indirim, kredi taksiti, faiz, yaş, gün, ortalama, BMI ve kart puanı hesaplama. Hızlı, ücretsiz, üyeliksiz hesaplama araçları.",
+  icerik: `
+  <section class="hero">
+    <h1>Günlük hesapların <em>pusulası</em></h1>
+    <p class="lead">Maaş, KDV, kredi, yüzde, kira ve daha fazlası. Yazdıkça sonuç çıkar; ücretsiz ve üyeliksiz.</p>
+    <div class="field"><label for="ara">Ne hesaplamak istiyorsun?</label><input id="ara" placeholder="örn. maaş, kdv, kıdem, yüzde" autocomplete="off"></div>
+    <div class="cipler"><span>${ARACLAR.length + KART_ARACLARI.length} hesaplama aracı</span><span>2026 güncel oranlar</span><span>Üyelik yok</span><span>Verilerin cihazında kalır</span></div>
+  </section>
+  ${KATEGORILER.map((k) => katBolum(k, ARACLAR.filter((a) => a.kategori === k))).join("\n  ")}
+  ${katBolum("Kart puanları", KART_ARACLARI)}
+`,
+  faq: [["PuanPusula ücretli mi?", "Hayır. Tüm hesaplama araçları ücretsizdir ve üyelik gerektirmez. Girdiğin rakamlar cihazından çıkmaz."]],
+  script: `
+(function(){
+  var i=document.getElementById("ara");
+  i.addEventListener("input",function(){
+    var q=i.value.toLocaleLowerCase("tr").trim();
+    document.querySelectorAll(".arac-kart").forEach(function(k){ k.hidden = q && k.dataset.ara.indexOf(q)<0; });
+    document.querySelectorAll(".kat").forEach(function(s){ s.hidden = !s.querySelector(".arac-kart:not([hidden])"); });
+  });
+})();`,
+});
+
+/* ---------- Kurumsal sayfalar ---------- */
+dosyalar["hakkimizda.html"] = sayfa({
+  dosya: "hakkimizda.html",
+  baslik: "Hakkımızda | PuanPusula",
+  aciklama: "PuanPusula, günlük hayatta sık ihtiyaç duyulan hesaplamaları hızlı, ücretsiz ve doğru şekilde yapmak için kurulmuş bağımsız bir hesaplama platformudur.",
+  yol: [["Tüm araçlar", "/"], ["Hakkımızda", "/hakkimizda.html"]],
+  icerik: `
+  <h1>Hakkımızda</h1>
+  <p class="lead">PuanPusula, günlük hayatın hesaplarını kolaylaştırmak için kurulmuş bağımsız bir hesaplama platformudur.</p>
+  <div class="card">
+    <h2>Ne yapıyoruz?</h2>
+    <p>Maaş, KDV, kredi taksiti, kıdem tazminatı, kira artışı, yüzde ve tarih gibi sık yapılan hesapları; reklam kalabalığı, üyelik ve gereksiz form olmadan, yazdıkça sonuç veren sade araçlarla sunuyoruz.</p>
+    <h2>İlkelerimiz</h2>
+    <ul class="ilke">
+      <li><strong>Doğruluk:</strong> Resmi oranları (vergi dilimleri, asgari ücret, kıdem tavanı, TÜFE) ilgili kurumların açıklamalarından alıyor ve her araçta son güncelleme tarihini gösteriyoruz.</li>
+      <li><strong>Şeffaflık:</strong> Hangi formülü kullandığımızı <a href="/nasil-hesapliyoruz.html">Nasıl hesaplıyoruz?</a> sayfasında açıkça anlatıyoruz.</li>
+      <li><strong>Gizlilik:</strong> Girdiğin rakamlar cihazından çıkmaz; üyelik istemiyor, kişisel veri toplamıyoruz.</li>
+      <li><strong>Bağımsızlık:</strong> Hiçbir banka veya kurumla bağlantımız yoktur; ürün satmıyoruz.</li>
+    </ul>
+    <p style="margin-bottom:0">Bir hata görürsen ya da yeni bir araç önermek istersen <a href="/iletisim.html">bize yaz</a>.</p>
+  </div>
+`,
+});
+
+dosyalar["iletisim.html"] = sayfa({
+  dosya: "iletisim.html",
+  baslik: "İletişim | PuanPusula",
+  aciklama: "PuanPusula ile iletişime geç: hata bildirimi, araç önerisi ve iş birliği talepleri.",
+  yol: [["Tüm araçlar", "/"], ["İletişim", "/iletisim.html"]],
+  icerik: `
+  <h1>İletişim</h1>
+  <p class="lead">Bir hesaplamada hata mı gördün, yeni bir araç mı istiyorsun? Yazman bizim için çok değerli.</p>
+  <div class="card iletisim">
+    <div><span class="etiket">E-posta</span><a class="eposta" href="mailto:${EPOSTA}">${EPOSTA}</a></div>
+    <p>Genellikle birkaç iş günü içinde dönüş yapıyoruz. Hata bildirirken hangi araçta, hangi değerleri girdiğini yazarsan daha hızlı düzeltebiliriz.</p>
+    <a class="btn" href="mailto:${EPOSTA}?subject=${encodeURIComponent("PuanPusula – Geri bildirim")}">E-posta gönder</a>
+  </div>
+`,
+});
+
+dosyalar["nasil-hesapliyoruz.html"] = sayfa({
+  dosya: "nasil-hesapliyoruz.html",
+  baslik: "Nasıl Hesaplıyoruz? Formüller ve Kaynaklar | PuanPusula",
+  aciklama: "PuanPusula hesaplama araçlarında kullanılan formüller, 2026 resmi oranları ve kaynakları.",
+  yol: [["Tüm araçlar", "/"], ["Nasıl hesaplıyoruz?", "/nasil-hesapliyoruz.html"]],
+  icerik: `
+  <h1>Nasıl hesaplıyoruz?</h1>
+  <p class="lead">Araçlarımızda kullandığımız formüller, resmi oranlar ve kaynakları. Son güncelleme: ${TARIH_TR}.</p>
+  <div class="card">
+    <h2>Resmi oranlara bağlı araçlar</h2>
+    <table class="liste"><thead><tr><th>Araç</th><th>Kullanılan değer</th><th>Kaynak</th></tr></thead><tbody>
+      <tr><td><a href="/maas-hesaplama.html">Maaş</a></td><td>2026 asgari ücret brüt 33.030 TL; gelir vergisi dilimleri %15–%40 (190.000 / 400.000 / 1.500.000 / 5.300.000 TL); SGK işçi %14, işsizlik %1, damga %0,759; asgari ücret istisnası</td><td>Gelir Vergisi Genel Tebliği (Seri No: 332), Resmî Gazete 31.12.2025</td></tr>
+      <tr><td><a href="/kidem-tazminati-hesaplama.html">Kıdem tazminatı</a></td><td>Tavan 73.729,87 TL (1 Temmuz – 31 Aralık 2026), damga vergisi %0,759</td><td>Hazine ve Maliye Bakanlığı genelgesi</td></tr>
+      <tr><td><a href="/kira-artis-hesaplama.html">Kira artışı</a></td><td>Aralık 2026 için %31,13 (12 aylık TÜFE ortalaması)</td><td>TÜİK, Kasım 2026 Tüketici Fiyat Endeksi bülteni</td></tr>
+      <tr><td><a href="/kdv-hesaplama.html">KDV</a></td><td>%1, %10, %20 oranları</td><td>Katma Değer Vergisi Kanunu</td></tr>
+    </tbody></table>
+    <p class="uyari">Resmi oranlar dönemsel olarak değişir. Yeni oran açıklandığında araçlar güncellenir; güncelleme tarihi her aracın başında yazar.</p>
+  </div>
+  <div class="card">
+    <h2>Formüller</h2>
+    <ul class="ilke">
+      <li><strong>Yüzde:</strong> A'nın %B'si = A × B ÷ 100 · Yüzde değişim = (Yeni − Eski) ÷ Eski × 100</li>
+      <li><strong>KDV:</strong> Hariçten dahile = Tutar × (1 + oran) · Dahilden hariçe = Tutar ÷ (1 + oran)</li>
+      <li><strong>Kredi taksiti:</strong> Taksit = Anapara × r ÷ (1 − (1 + r)<sup>−n</sup>), r aylık faiz, n vade</li>
+      <li><strong>Bileşik faiz:</strong> Son tutar = Anapara × (1 + r/k)<sup>k × yıl</sup></li>
+      <li><strong>Net maaş:</strong> Brüt − SGK (%14) − işsizlik (%1) − (gelir vergisi − asgari ücret istisnası) − (damga vergisi − istisna). Gelir vergisi yıl başından itibaren birikimli matraha uygulanır.</li>
+      <li><strong>Kıdem tazminatı:</strong> min(brüt ücret, tavan) × çalışılan gün ÷ 365 − damga vergisi</li>
+      <li><strong>Vücut kitle indeksi:</strong> Kilo ÷ boy² (metre), Dünya Sağlık Örgütü sınıflandırması</li>
+    </ul>
+    <p class="uyari" style="margin-bottom:0">Hesaplamalar bilgilendirme amaçlıdır. Bordro, sözleşme veya resmi işlemlerde ilgili kurumun ve belgelerin esas alınması gerekir.</p>
+  </div>
+`,
+});
+
+dosyalar["404.html"] = sayfa({
+  dosya: "404.html",
+  baslik: "Sayfa bulunamadı | PuanPusula",
+  aciklama: "Aradığın sayfa bulunamadı.",
+  noindex: true,
+  icerik: `
+  <div class="bulunamadi">
+    <div class="kod">404</div>
+    <h1>Bu sayfa yolunu kaybetmiş</h1>
+    <p class="lead">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Pusulayı ana sayfaya çevirelim.</p>
+    <a class="btn" href="/">Tüm hesaplama araçları</a>
+  </div>
+  <h2>Sık kullanılanlar</h2>
+  <div class="grid-kart">${["maas-hesaplama.html", "kdv-hesaplama.html", "yuzde-hesaplama.html", "kredi-hesaplama.html"].map((d) => { const x = ARACLAR.find((a) => a.dosya === d); return `<a class="card" href="/${x.dosya}"><div><strong>${kac(x.h1)}</strong><span>${kac(x.kisa)}</span></div></a>`; }).join("")}</div>
+`,
+});
+
+/* ---------- Gizlilik ---------- */
+dosyalar["gizlilik.html"] = sayfa({
+  dosya: "gizlilik.html",
+  baslik: "Gizlilik Politikası | PuanPusula",
+  aciklama: "PuanPusula gizlilik politikası.",
+  noindex: true,
+  icerik: `
+  <h1>Gizlilik Politikası</h1>
+  <div class="card">
+    <p style="margin-top:0">PuanPusula'daki hesaplamalar tamamen senin tarayıcında yapılır. Girdiğin rakamlar bize veya başka bir sunucuya gönderilmez; bazı araçlar (örneğin kart puanlarım) kolaylık için bu rakamları yalnızca kendi tarayıcında saklar. Kart numarası, banka şifresi gibi bilgiler hiçbir zaman istenmez.</p>
+    <p>Sitenin yazı tipi Google Fonts üzerinden yüklenir; bu sırada tarayıcın Google sunucularına bağlanır. Site GitHub Pages üzerinde barındırılır.</p>
+    <p>Sorularını <a href="mailto:${EPOSTA}">${EPOSTA}</a> adresine iletebilirsin.</p>
+    <p>Sitede ileride Google AdSense reklamları gösterilebilir. Google ve iş ortakları, ilgi alanına uygun reklam göstermek için çerez kullanabilir. Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" rel="noopener">Google Reklam Ayarları</a> üzerinden kapatabilirsin.</p>
+    <p style="margin-bottom:0">Sitedeki bilgiler bilgilendirme amaçlıdır ve yatırım veya finansal tavsiye değildir. PuanPusula hiçbir bankayla bağlantılı değildir.</p>
+  </div>
+`,
+});
+
+/* ---------- Yaz ---------- */
+for (const [ad, icerik] of Object.entries(dosyalar)) {
+  fs.writeFileSync(path.join(SITE, ad), icerik, "utf8");
+}
+const indexlenen = Object.keys(dosyalar).filter((d) => d !== "gizlilik.html" && d !== "404.html");
+fs.writeFileSync(
+  path.join(SITE, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexlenen.map((d) => `  <url><loc>${ALAN}${d === "index.html" ? "" : d}</loc><lastmod>${BUGUN}</lastmod></url>`).join("\n")}
+</urlset>
+`,
+  "utf8"
+);
+console.log("Üretildi:", Object.keys(dosyalar).join(", "), "+ sitemap.xml");
