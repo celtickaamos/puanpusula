@@ -6,7 +6,7 @@
 <title>Tarih Hesaplama – Bugünden X Gün Sonra Hangi Gün? | PuanPusula</title>
 <meta name="description" content="Bir tarihe gün ekleyerek ya da çıkararak hangi tarihe ve haftanın hangi gününe denk geldiğini hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/tarih-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bugünden 90 gün sonra hangi gün?","acceptedAnswer":{"@type":"Answer","text":"Bugünün tarihine 90 gün eklenerek bulunur. Hesaplayıcı ayların farklı gün sayılarını ve artık yılları otomatik hesaba katar."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="tarih" href="./">◷ Tarih ve zaman</a>
   <h1>Tarihe gün ekle / çıkar</h1>
   <p class="lead">Geriye gitmek için gün sayısının başına eksi (−) koy.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"t","label":"Tarih","tip":"date","bugun":true},{"id":"g","label":"Eklenecek gün","ph":"örn. 90 ya da -30"}],hesap:function (g) { var t = g.d("t"), s = g.s("g").trim(); if (!t || !s) return null; var n = parseInt(s.replace(/[^\d-]/g, ""), 10); if (isNaN(n)) return null;
           t.setDate(t.getDate() + n); return [["Sonuç", PP.tarihYaz(t)]]; }}]);</script>
 </body>

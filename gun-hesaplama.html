@@ -6,7 +6,7 @@
 <title>Gün Hesaplama – İki Tarih Arası Kaç Gün? | PuanPusula</title>
 <meta name="description" content="İki tarih arasında kaç gün, kaç hafta ve kaç iş günü (hafta içi) olduğunu hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/gun-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"İki tarih arası gün sayısı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Bitiş tarihinden başlangıç tarihi çıkarılır. Başlangıç günü sayılmaz, bitiş günü sayılır."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="tarih" href="./">◷ Tarih ve zaman</a>
   <h1>İki tarih arası gün hesaplama</h1>
   <p class="lead">Başlangıç ve bitiş tarihini seç. İş günü hesabı resmi tatilleri içermez.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"a","label":"Başlangıç","tip":"date","bugun":true},{"id":"b","label":"Bitiş","tip":"date"}],hesap:function (g) { var a = g.d("a"), b = g.d("b"); if (!a || !b) return null; if (b < a) { var t = a; a = b; b = t; }
           var gun = Math.round((b - a) / 864e5), is = 0; for (var x = new Date(a); x < b; x.setDate(x.getDate() + 1)) { var w = x.getDay(); if (w !== 0 && w !== 6) is++; }
           return [["Gün farkı", PP.say(gun, 0) + " gün"], ["Hafta", PP.say(gun / 7, 1)], ["İş günü (hafta içi)", PP.say(is, 0)]]; }}]);</script>

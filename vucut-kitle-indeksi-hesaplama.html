@@ -6,7 +6,7 @@
 <title>Vücut Kitle İndeksi (BMI) Hesaplama | PuanPusula</title>
 <meta name="description" content="Boy ve kilona göre vücut kitle indeksini (BMI) ve Dünya Sağlık Örgütü sınıflandırmasındaki kategorini hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/vucut-kitle-indeksi-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"BMI nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Kilo (kg), boyun metre cinsinden karesine bölünür. 18,5–24,9 arası normal kabul edilir."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="saglik" href="./">♥ Sağlık</a>
   <h1>Vücut kitle indeksi (BMI) hesaplama</h1>
   <p class="lead">Bu hesaplama bilgilendirme amaçlıdır, tıbbi değerlendirme yerine geçmez.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"k","label":"Kilo (kg)","ph":"örn. 72"},{"id":"b","label":"Boy (cm)","ph":"örn. 175"}],hesap:function (g) { var k = g.n("k"), b = g.n("b") / 100; if (!k || !b) return null; var x = k / (b * b);
           var kat = x < 18.5 ? "Zayıf" : x < 25 ? "Normal" : x < 30 ? "Fazla kilolu" : "Obez";
           return [["BMI", PP.say(x, 1)], ["Kategori", kat, "DSÖ sınıflandırması"], ["Normal aralık kilosu", PP.say(18.5 * b * b, 0) + " – " + PP.say(24.9 * b * b, 0) + " kg"]]; }}]);</script>

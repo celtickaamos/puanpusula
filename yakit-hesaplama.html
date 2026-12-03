@@ -6,7 +6,7 @@
 <title>Yakıt Hesaplama – Yol Masrafı ve Kişi Başı Maliyet | PuanPusula</title>
 <meta name="description" content="Mesafe, aracın 100 km'deki yakıt tüketimi ve yakıt fiyatına göre yolculuğun yakıt maliyetini ve kişi başı payını hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/yakit-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Yol masrafı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Mesafe × (100 km'deki tüketim ÷ 100) × litre fiyatı. 450 km, 6,5 litre ve 45 TL için yaklaşık 1.316 TL."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="para" href="./">₺ Para</a>
   <h1>Yakıt ve yol masrafı hesaplama</h1>
   <p class="lead">Gidiş-dönüş için mesafeyi iki katı yaz.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"m","label":"Mesafe (km)","ph":"örn. 450"},{"id":"t","label":"100 km'de tüketim (litre)","ph":"örn. 6,5"},{"id":"f","label":"Yakıt fiyatı (TL/litre)","ph":"örn. 45"},{"id":"k","label":"Kişi sayısı","ph":"örn. 3"}],hesap:function (g) { if (!g.n("m") || !g.n("t") || !g.n("f")) return null; var l = g.n("m") * g.n("t") / 100, c = l * g.n("f"), k = g.n("k") || 1;
           return [["Yakıt maliyeti", PP.tl(c)], ["Harcanan yakıt", PP.say(l, 1) + " litre"], ["Kişi başı", PP.tl(c / k)]]; }}]);</script>
 </body>

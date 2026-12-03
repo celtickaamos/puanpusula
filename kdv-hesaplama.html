@@ -6,7 +6,7 @@
 <title>KDV Hesaplama 2026 – KDV Dahil ve Hariç Fiyat | PuanPusula</title>
 <meta name="description" content="KDV dahil fiyattan KDV hariç tutarı, KDV hariç fiyattan KDV dahil tutarı hesapla. %1, %10 ve %20 KDV oranları.">
 <link rel="canonical" href="https://puanpusula.com.tr/kdv-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"KDV dahil fiyattan KDV nasıl çıkarılır?","acceptedAnswer":{"@type":"Answer","text":"KDV dahil tutar (1 + KDV oranı)'na bölünür. %20 KDV için 1.200 ÷ 1,20 = 1.000 TL KDV hariç; KDV 200 TL'dir."}},{"@type":"Question","name":"Türkiye'de KDV oranları nedir?","acceptedAnswer":{"@type":"Answer","text":"Genel oran %20'dir; bazı mal ve hizmetlerde %10 ve %1 indirimli oranlar uygulanır. Ürününüzün oranını faturadan ya da Gelir İdaresi'nden kontrol edin."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="alisveris" href="./">% Alışveriş ve iş</a>
   <h1>KDV hesaplama</h1>
   <p class="lead">Tutarı ve KDV oranını seç; KDV tutarını, dahil ve hariç fiyatı gör.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"t","label":"Tutar (TL)","ph":"örn. 1.200"},{"id":"o","label":"KDV oranı","tip":"select","deger":"20","opts":[["20","%20"],["10","%10"],["1","%1"]]},{"id":"m","label":"Girdiğim tutar","tip":"select","deger":"haric","opts":[["haric","KDV hariç"],["dahil","KDV dahil"]]}],hesap:function (g) { if (g.bos("t")) return null; var t = g.n("t"), o = g.n("o") / 100, har, kdv;
           if (g.s("m") === "haric") { har = t; kdv = t * o; } else { har = t / (1 + o); kdv = t - har; }
           return [["KDV dahil", PP.tl(har + kdv)], ["KDV hariç", PP.tl(har)], ["KDV tutarı", PP.tl(kdv)]]; }}]);</script>

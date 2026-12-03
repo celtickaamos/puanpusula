@@ -6,7 +6,7 @@
 <title>Birim Fiyat Karşılaştırma – Hangi Paket Daha Ucuz? | PuanPusula</title>
 <meta name="description" content="Marketteki farklı boyuttaki ürünlerin kilo, litre ya da adet başına fiyatını karşılaştır, hangisinin daha ucuz olduğunu gör.">
 <link rel="canonical" href="https://puanpusula.com.tr/birim-fiyat-karsilastirma.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Birim fiyat nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Fiyat miktara bölünür. Karşılaştırmayı kolaylaştırmak için sonuç 1.000 birime (1 kg, 1 litre ya da 1.000 adet) göre gösterilir."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="alisveris" href="./">% Alışveriş ve iş</a>
   <h1>Hangi paket daha ucuz?</h1>
   <p class="lead">Büyük paket her zaman ucuz değildir. İki ürünün fiyatını ve miktarını yaz.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"f1","label":"1. ürün fiyatı (TL)","ph":"örn. 89,90"},{"id":"m1","label":"1. ürün miktarı (g, ml ya da adet)","ph":"örn. 500"},{"id":"f2","label":"2. ürün fiyatı (TL)","ph":"örn. 159,90"},{"id":"m2","label":"2. ürün miktarı","ph":"örn. 1000"}],hesap:function (g) { if (!g.n("f1") || !g.n("m1") || !g.n("f2") || !g.n("m2")) return null;
           var b1 = g.n("f1") / g.n("m1") * 1000, b2 = g.n("f2") / g.n("m2") * 1000, uc = b1 <= b2 ? 1 : 2, fark = Math.abs(b1 - b2) / Math.max(b1, b2) * 100;
           return [[uc + ". ürün daha ucuz", "%" + PP.say(fark, 1) + " daha avantajlı"], ["1. ürün (1.000 birim)", PP.tl(b1)], ["2. ürün (1.000 birim)", PP.tl(b2)]]; }}]);</script>

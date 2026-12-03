@@ -6,7 +6,7 @@
 <title>Kira Artış Oranı Hesaplama – Aralık 2026: %31,13 | PuanPusula</title>
 <meta name="description" content="Aralık 2026 kira artış oranı %31,13 (12 aylık TÜFE ortalaması). Mevcut kiranla yeni kira tutarını ve artış farkını hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/kira-artis-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Aralık 2026 kira artış oranı nedir?","acceptedAnswer":{"@type":"Answer","text":"TÜİK'in 3 Aralık 2026'da açıkladığı verilere göre 12 aylık TÜFE ortalaması %31,13'tür. Kira yılı Aralık'ta yenilenen konutlarda artış bu oranı aşamaz."}},{"@type":"Question","name":"Taraflar daha düşük artışta anlaşabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Yasal oran bir üst sınırdır; ev sahibi ve kiracı daha düşük bir artış üzerinde anlaşabilir."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="calisma" href="./">⌂ Çalışma ve ev</a>
   <h1>Kira artışı hesaplama</h1>
   <p class="lead">Konut kiralarında artış, kira yılının başladığı ay için TÜİK'in açıkladığı 12 aylık TÜFE ortalamasını aşamaz. Aralık 2026 için bu oran %31,13'tür. Farklı bir ay için oranı değiştirebilirsin.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"k","label":"Mevcut aylık kira (TL)","ph":"örn. 20.000"},{"id":"o","label":"Artış oranı (%)","ph":"31,13"}],hesap:function (g) { var k = g.n("k"), o = g.bos("o") ? 31.13 : g.n("o"); if (!k) return null; var z = k * o / 100;
           return [["Yeni kira (en fazla)", PP.tl(k + z), "%" + PP.say(o) + " ile"], ["Aylık artış", PP.tl(z)], ["Yıllık fark", PP.tl(z * 12)]]; }}]);</script>
 </body>

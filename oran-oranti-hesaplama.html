@@ -6,7 +6,7 @@
 <title>Oran Orantı Hesaplama – Doğru ve Ters Orantı | PuanPusula</title>
 <meta name="description" content="A, B'ye karşılık geliyorsa C neye karşılık gelir? Doğru ve ters orantı ile bilinmeyeni hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/oran-oranti-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Doğru ve ters orantı farkı nedir?","acceptedAnswer":{"@type":"Answer","text":"Doğru orantıda biri artarken diğeri de artar (miktar–fiyat). Ters orantıda biri artarken diğeri azalır (işçi sayısı–iş süresi)."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="matematik" href="./">∑ Matematik</a>
   <h1>Oran orantı hesaplama</h1>
   <p class="lead">Örnek: 3 kg 450 TL ise 5 kg kaç TL? (doğru orantı)</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"a","label":"A","ph":"örn. 3"},{"id":"b","label":"A'ya karşılık gelen B","ph":"örn. 450"},{"id":"c","label":"C","ph":"örn. 5"},{"id":"t","label":"Orantı türü","tip":"select","deger":"dogru","opts":[["dogru","Doğru orantı"],["ters","Ters orantı"]]}],hesap:function (g) { if (!g.n("a") || g.bos("b") || !g.n("c")) return null;
           var x = g.s("t") === "dogru" ? g.n("b") * g.n("c") / g.n("a") : g.n("a") * g.n("b") / g.n("c");
           return [["C'ye karşılık gelen", PP.say(x, 4)]]; }}]);</script>

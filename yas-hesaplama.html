@@ -6,7 +6,7 @@
 <title>Yaş Hesaplama – Kaç Yaşındayım, Kaç Gün Yaşadım? | PuanPusula</title>
 <meta name="description" content="Doğum tarihinden tam yaşını yıl, ay ve gün olarak, yaşadığın toplam gün sayısını ve bir sonraki doğum gününe kalan günü hesapla.">
 <link rel="canonical" href="https://puanpusula.com.tr/yas-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Yaş nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Doğum tarihinden bugüne kadar geçen tam yıl, ay ve gün sayılır. Ay farkı eksi çıkarsa bir yıl, gün farkı eksi çıkarsa bir ay geriye alınır."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="tarih" href="./">◷ Tarih ve zaman</a>
   <h1>Yaş hesaplama</h1>
   <p class="lead">Doğum tarihini seç.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"",alanlar:[{"id":"d","label":"Doğum tarihi","tip":"date"},{"id":"b","label":"Hesaplanacak tarih","tip":"date","bugun":true}],hesap:function (g) { var d = g.d("d"), b = g.d("b"); if (!d || !b || b < d) return null;
           var y = b.getFullYear() - d.getFullYear(), m = b.getMonth() - d.getMonth(), gun = b.getDate() - d.getDate();
           if (gun < 0) { m--; gun += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); } if (m < 0) { y--; m += 12; }

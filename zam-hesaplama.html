@@ -6,7 +6,7 @@
 <title>Zam Hesaplama – Maaş Zammı ve Zam Oranı | PuanPusula</title>
 <meta name="description" content="Maaşına ya da fiyata yapılan zammı hesapla: zamlı tutar, zam farkı ve iki tutar arasındaki zam oranı.">
 <link rel="canonical" href="https://puanpusula.com.tr/zam-hesaplama.html">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=mx7hzh1l">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Zam oranı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"(Yeni tutar − Eski tutar) ÷ Eski tutar × 100."}}]}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
 </div></header>
 <main><div class="wrap">
 
+  <a class="kat-etiket" data-k="para" href="./">₺ Para</a>
   <h1>Zam hesaplama</h1>
   <p class="lead">Zamlı tutarı ya da aldığın zammın yüzde kaç olduğunu hesapla.</p>
   <div id="arac"></div>
@@ -34,8 +35,8 @@
 <footer class="site"><div class="wrap">
   © PuanPusula · <a href="./">Tüm araçlar</a> · <a href="gizlilik.html">Gizlilik</a> · Hesaplamalar bilgilendirme amaçlıdır. Kart puanı bilgileri 27.11.2026 tarihinde kontrol edilmiştir; PuanPusula hiçbir bankayla bağlantılı değildir.
 </div></footer>
-<script src="assets/programlar.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/programlar.js?v=mx7hzh1l"></script>
+<script src="assets/app.js?v=mx7hzh1l"></script>
 <script>PP.arac(document.getElementById("arac"), [{baslik:"Zamlı tutar",alanlar:[{"id":"t","label":"Mevcut tutar (TL)","ph":"örn. 30.000"},{"id":"p","label":"Zam oranı (%)","ph":"örn. 25"}],hesap:function (g) { if (g.bos("t") || g.bos("p")) return null; var z = g.n("t") * g.n("p") / 100;
           return [["Yeni tutar", PP.tl(g.n("t") + z)], ["Zam farkı", PP.tl(z)]]; }},{baslik:"Aldığım zam yüzde kaç?",alanlar:[{"id":"e","label":"Eski tutar (TL)","ph":"örn. 30.000"},{"id":"y","label":"Yeni tutar (TL)","ph":"örn. 37.500"}],hesap:function (g) { if (!g.n("e") || g.bos("y")) return null;
           return [["Zam oranı", "%" + PP.say((g.n("y") - g.n("e")) / g.n("e") * 100, 1)], ["Fark", PP.tl(g.n("y") - g.n("e"))]]; }}]);</script>
